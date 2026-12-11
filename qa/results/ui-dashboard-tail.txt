@@ -1,3 +1,0 @@
-PASS - Editor trash button: Cancel keeps overlay and returns focus to the trash button 
-PASS - Removing a source that overlays use is refused with a clear message 
-NOT TESTED - Removing an unused source works "no unused source"

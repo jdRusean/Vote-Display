@@ -19,3 +19,13 @@ qa/backup-original/
 qa/results/*.log
 github-upload/
 
+
+# Kept on this computer only, not part of the GitHub repo
+promo-video/
+design-review/
+qa/results/
+branding/*-prompt.txt
+FRIEND-START-HERE.txt
+DESIGN-SYSTEM.txt
+node-license-*.txt
+example/1st_version_example.png
