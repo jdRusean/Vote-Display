@@ -1,0 +1,46 @@
+/* The component reference page is intentionally separate from product layouts. */
+.ds-shell { width: min(1180px, 100%); margin: auto; padding: var(--space-8); }
+.ds-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-8); }
+.ds-brand { display: flex; align-items: center; gap: var(--space-4); }
+.ds-brand img { width: 60px; height: 60px; }
+.ds-eyebrow { margin: 0 0 var(--space-1); color: var(--color-text-brand); font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
+.ds-header h1 { margin: 0; }
+.ds-subtitle { color: var(--color-text-muted); margin: var(--space-1) 0 0; }
+.ds-theme { display: grid; gap: var(--space-1); min-width: 140px; font-size: var(--font-size-small); color: var(--color-text-secondary); }
+.ds-section { padding: var(--space-8) 0; border-top: var(--border-width) solid var(--color-separator); }
+.ds-section h2 { margin: 0 0 var(--space-2); }
+.ds-section > p { margin: 0 0 var(--space-6); color: var(--color-text-muted); }
+.ds-row { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+.ds-row + .ds-row { margin-top: var(--space-4); }
+.ds-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.ds-swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); }
+.ds-swatch { margin: 0; min-width: 0; }
+.ds-swatch-color { display: block; height: 58px; margin-bottom: var(--space-2); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-control); background: var(--swatch); }
+.ds-swatch figcaption { color: var(--color-text-secondary); font-size: var(--font-size-caption); }
+.ds-swatch code { display: block; color: var(--color-text-muted); font-size: 10px; overflow-wrap: anywhere; }
+.ds-column { display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
+.ds-caption { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-caption); }
+.ds-tooltip-row { padding-top: var(--space-6); }
+.ds-menu { position: relative; }
+.ds-menu .dropdown-menu { position: absolute; z-index: var(--z-menu); top: calc(100% + var(--space-1)); left: 0; }
+.ds-tab-panel { margin: var(--space-4) 0 0; color: var(--color-text-secondary); }
+.ds-notifications { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.ds-loading { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-medium); }
+.ds-loading > .skeleton { width: 44px; height: 44px; }
+.ds-loading-lines { display: grid; gap: var(--space-2); }
+.ds-loading-lines .skeleton:last-child { width: 65%; }
+.ds-icon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: var(--space-4); }
+.ds-icon-item { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-3); color: var(--color-text-secondary); font-size: var(--font-size-caption); }
+.ds-icon-item .ui-icon { --icon-size: 22px; }
+.ds-dialog { width: 440px; }
+.ds-footer { padding-top: var(--space-8); border-top: var(--border-width) solid var(--color-separator); color: var(--color-text-muted); font-size: var(--font-size-caption); }
+.ds-status { margin-top: var(--space-4); min-height: 22px; color: var(--color-text-brand); }
+@media (max-width: 960px) {
+  .ds-shell { padding: var(--space-6); }
+  .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ds-grid, .ds-notifications { grid-template-columns: minmax(0, 1fr); }
+  .ds-header h1 { font-size: var(--font-size-title); }
+}

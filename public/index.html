@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vote Stream Studio</title>
+  <link rel="icon" type="image/png" sizes="256x256" href="/assets/icon.png">
+  <script src="/assets/preferences.js"></script>
+  <script src="/assets/appearance.js"></script>
+  <link rel="stylesheet" href="/assets/themes.css">
+  <link rel="stylesheet" href="/assets/components.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/desktop-ui.css">
+  <link rel="stylesheet" href="/assets/tutorial.css">
+  <link rel="stylesheet" href="/assets/feedback.css">
+  <script src="/assets/simulation.js" defer></script>
+  <script src="/assets/icons.js" defer></script>
+  <script src="/assets/workspace.js" defer></script>
+  <script src="/assets/feedback.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/desktop-ui.js" defer></script>
+  <script src="/assets/tutorial-history.js" defer></script>
+  <script src="/assets/tutorial.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><img class="brand-logo" src="/assets/icon.png" alt="Vote Stream Studio logo"><div><strong>VOTE STREAM</strong><small>STUDIO / WORKSPACE</small></div></div>
+      <div class="sidebar-label">CONTROL ROOM</div>
+      <button id="homeNav" class="nav-item active" type="button"><span data-icon="home"></span><span>Overview</span></button>
+      <div class="sidebar-label sidebar-label-row"><span>YOUR OVERLAYS <span id="overlayCount" class="nav-count">0</span></span><button id="newNav" class="mini-add" title="New overlay" aria-label="New overlay" type="button"><span data-icon="add"></span></button></div>
+      <div id="overlayNav" class="overlay-nav"></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span id="runtimeLabel">Running locally for OBS</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div id="breadcrumb">Overview</div><div class="topbar-tools"><label class="theme-picker">Theme<select id="themeSelect" aria-label="App theme"><option value="dark">Dark</option><option value="ube">Ube</option><option value="cafe">Café</option></select></label><button id="windowsButton" class="tiny-btn" hidden>Overlay windows <span id="windowCount">0</span></button><button id="tutorialButton" class="tiny-btn">Practice tour</button><div id="accountBadge" class="account-badge">Checking Google…</div></div></header>
+      <div id="notice" class="notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+      <div id="content"></div>
+    </main>
+  </div>
+  <dialog id="windowManager" class="window-dialog" aria-labelledby="windowManagerTitle" aria-describedby="windowManagerDescription"><div class="panel-header"><div><div class="eyebrow">DESKTOP / OUTPUT</div><h2 id="windowManagerTitle">Floating overlays</h2></div><button id="closeWindowManager" class="icon-button" aria-label="Close window controls"><span data-icon="close"></span></button></div><p id="windowManagerDescription" class="subtle small">Keep results in the background, pin them above your game, or let clicks pass through. Drag an unlocked overlay to move it.</p><div id="windowList" class="stack"></div><div class="window-recovery"><kbd>Ctrl + Alt + O</kbd><span>Bring Studio forward and recover click-through controls.</span></div></dialog>
+</body>
+</html>

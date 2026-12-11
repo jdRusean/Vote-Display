@@ -1,0 +1,12 @@
+Timestamp,"Who should win, really?",Second question,Notes
+2026-12-11 10:00,"Kael, the Bold",Harbor,"He said ""hi"""
+2026-12-11 10:01,Aria,,
+2026-12-11 10:02,,Ruins,blank answer
+2026-12-11 10:03,"Zoë 🐉",Sky Gate,emoji
+2026-12-11 10:04,李小龍,Harbor,
+2026-12-11 10:05,"multi
+line answer",Harbor,newline inside
+2026-12-11 10:06,  aria  ,Ruins,spaces and case
+,,,
+2026-12-11 10:07,=HYPERLINK("http://x"),Harbor,formula text
+2026-12-11 10:08,"<img src=x onerror=alert(1)>",Harbor,html text

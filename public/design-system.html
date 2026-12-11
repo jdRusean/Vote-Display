@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vote Stream Studio — Design system</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <script src="preferences.js"></script>
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="design-system.css">
+  <script src="icons.js" defer></script>
+  <script src="design-system.js" defer></script>
+</head>
+<body>
+  <main class="ds-shell">
+    <header class="ds-header">
+      <div class="ds-brand"><img src="icon.png" alt="Vote Stream Studio V-and-crown logo"><div><p class="ds-eyebrow">Vote Stream Studio / Phase 2</p><h1>A polished streaming workspace</h1><p class="ds-subtitle">Shared foundations. Real theme switching. No account or data connection required.</p></div></div>
+      <label class="ds-theme">App theme<select id="themeSelect" class="select" aria-label="App theme"><option value="dark">Dark</option><option value="ube">Ube</option><option value="cafe">Café</option></select></label>
+    </header>
+
+    <section class="ds-section" aria-labelledby="colorTitle">
+      <h2 id="colorTitle">A palette with a purpose</h2>
+      <p>Lavender identifies primary actions. Neutral and secondary controls support them. Gold belongs to winners.</p>
+      <div class="ds-swatches">
+        <figure class="ds-swatch"><span class="ds-swatch-color" style="--swatch:var(--color-primary)"></span><figcaption>Primary lavender<code>--color-primary</code></figcaption></figure>
+        <figure class="ds-swatch"><span class="ds-swatch-color" style="--swatch:var(--color-secondary)"></span><figcaption>Secondary<code>--color-secondary</code></figcaption></figure>
+        <figure class="ds-swatch"><span class="ds-swatch-color" style="--swatch:var(--color-background)"></span><figcaption>Workspace<code>--color-background</code></figcaption></figure>
+        <figure class="ds-swatch"><span class="ds-swatch-color" style="--swatch:var(--color-surface)"></span><figcaption>Surface<code>--color-surface</code></figcaption></figure>
+        <figure class="ds-swatch"><span class="ds-swatch-color" style="--swatch:var(--color-surface-floating)"></span><figcaption>Floating surface<code>--color-surface-floating</code></figcaption></figure>
+        <figure class="ds-swatch"><span class="ds-swatch-color" style="--swatch:var(--color-winner)"></span><figcaption>Winner gold<code>--color-winner</code></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="actionTitle">
+      <h2 id="actionTitle">Actions with clear hierarchy</h2><p>40 px primary controls, 32 px compact controls, visible keyboard focus, and distinct hover and press feedback.</p>
+      <div class="ds-row">
+        <button class="primary" data-demo-feedback="Primary action selected"><span data-icon="add"></span>New overlay</button>
+        <button class="secondary" data-demo-feedback="Secondary action selected">Open overlay</button>
+        <button class="ghost-button" data-demo-feedback="Quiet action selected">Practice tour</button>
+        <button class="danger" data-open-dialog="foundationDialog"><span data-icon="trash"></span>Delete overlay</button>
+        <button class="primary" disabled>Unavailable</button>
+        <button class="primary" aria-busy="true" aria-disabled="true">Saving</button>
+      </div>
+      <div class="ds-row ds-tooltip-row">
+        <span class="tooltip-anchor"><button class="icon-button" aria-label="Copy OBS URL" aria-describedby="copyTooltip" data-demo-feedback="Copy button selected; this reference does not access your clipboard"><span data-icon="copy"></span></button><span class="tooltip" id="copyTooltip" role="tooltip">Copy OBS URL</span></span>
+        <button class="tiny-btn" data-demo-feedback="Compact action selected">Compact button</button>
+        <details class="ds-menu overlay-menu-example"><summary class="tiny-btn">Action menu<span data-icon="chevronDown"></span></summary><div class="dropdown-menu"><button data-demo-feedback="Edit menu item selected"><span data-icon="edit"></span>Edit overlay</button><button class="delete-option" data-open-dialog="foundationDialog"><span data-icon="trash"></span>Delete overlay</button></div></details>
+        <span class="ds-caption">Tab to the copy icon to reveal its tooltip and focus ring.</span>
+      </div>
+      <div class="ds-status" id="demoStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">Comfortable, predictable input</h2><p>Native inputs retain their editing and keyboard behavior. Disabled and invalid controls communicate their state explicitly.</p>
+      <div class="ds-grid">
+        <div class="ds-column">
+          <div class="field"><label for="demoTitle">Overlay title</label><input id="demoTitle" value="Favorite character"><span class="field-note">Supporting text uses the caption role.</span></div>
+          <div class="field"><label for="demoStyle">Display style</label><select id="demoStyle"><option>Health bars</option><option>Portrait cards</option></select></div>
+        </div>
+        <div class="ds-column">
+          <div class="field"><label for="demoInvalid">Google Sheets URL</label><input id="demoInvalid" aria-invalid="true" aria-describedby="demoInvalidHelp" value="Example of an invalid value"><span class="field-error" id="demoInvalidHelp">Enter a complete Google Sheets URL.</span></div>
+          <div class="field"><label for="demoDisabled">Unavailable field</label><input id="demoDisabled" value="Sign in to continue" disabled></div>
+        </div>
+        <div class="field"><label for="demoChoices">Form choices</label><textarea id="demoChoices" rows="5">Itadori
+Tojo
+Goku
+Saitama</textarea><span class="field-note">Textareas use the same field geometry and focus treatment.</span></div>
+      </div>
+      <div class="ds-row">
+        <label class="switch"><input type="checkbox" role="switch" checked><span class="switch-track" aria-hidden="true"></span>Show title</label>
+        <label class="switch"><input type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span>Always on top</label>
+        <label class="switch"><input type="checkbox" role="switch" disabled><span class="switch-track" aria-hidden="true"></span>Disabled setting</label>
+        <label class="display-option"><input type="checkbox" checked><span>Rank numbers</span></label>
+      </div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="selectionTitle">
+      <h2 id="selectionTitle">Selection, navigation, and metadata</h2><p>Tabs use a selected underline; choices use a clear edge and background. Badges remain compact and secondary.</p>
+      <div class="tabs" role="tablist" aria-label="Reference examples">
+        <button class="tab" id="workspaceTab" role="tab" aria-selected="true" aria-controls="workspacePanel" tabindex="0">Workspace</button>
+        <button class="tab" id="overlayTab" role="tab" aria-selected="false" aria-controls="overlayPanel" tabindex="-1">Overlay</button>
+      </div>
+      <p class="ds-tab-panel" id="workspacePanel" role="tabpanel" aria-labelledby="workspaceTab">Use arrow keys, Home, or End to navigate these tabs.</p>
+      <p class="ds-tab-panel" id="overlayPanel" role="tabpanel" aria-labelledby="overlayTab" hidden>Broadcast styling remains independent of Studio themes; portrait colors and transparency are preserved.</p>
+      <div class="toggle-options" aria-label="Example display choices"><button class="option-button" data-demo-option aria-pressed="true">Health bars<small>A structured list of growing vote bars</small></button><button class="option-button" data-demo-option aria-pressed="false">Portrait cards<small>A visual grid of character portraits</small></button></div>
+      <div class="ds-row">
+        <span class="badge">Health bars</span><span class="badge" data-tone="success"><span data-icon="check"></span>Connected</span><span class="badge" data-tone="info">CSV preview</span><span class="badge" data-tone="warning">Needs attention</span><span class="badge" data-tone="error">Connection error</span><span class="badge" data-tone="winner"><span data-icon="crown"></span>First place</span>
+      </div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="feedbackTitle">
+      <h2 id="feedbackTitle">Feedback that is easy to read</h2><p>Shared status roles pair text with recognizable icons. Animation is reduced when requested by the operating system.</p>
+      <div class="ds-notifications">
+        <div class="notification" data-tone="success"><span data-icon="check"></span><div><strong>All changes saved</strong>Your overlay is ready for the next stream.</div></div>
+        <div class="notification" data-tone="error"><span data-icon="warning"></span><div><strong>Could not read this Sheet</strong>Check your connection and access, then try again.</div></div>
+        <div class="notification" data-tone="info"><span data-icon="info"></span><div><strong>CSV is a snapshot</strong>Connect a Sheet when you need live results.</div></div>
+        <div class="notification" data-tone="warning"><span data-icon="warning"></span><div><strong>Complete this field</strong>Choose the question before continuing.</div></div>
+      </div>
+      <div class="ds-row"><span role="status"><span class="spinner" aria-hidden="true"></span> Loading results</span><span class="ds-caption">Decorative spinner; the status remains readable without motion.</span></div>
+      <div class="ds-loading" aria-hidden="true"><span class="skeleton"></span><div class="ds-loading-lines"><span class="skeleton"></span><span class="skeleton"></span></div></div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="iconTitle"><h2 id="iconTitle">One icon vocabulary</h2><p>Local SVGs use a 24 px grid, the shared stroke token, current text color, and accessible names where needed.</p><div class="ds-icon-grid" id="iconGrid"></div></section>
+    <footer class="ds-footer">Phase 2 component reference. Existing screen order, workflows, APIs, OAuth, voting, and autosave are unchanged. The approved V-and-crown logo remains the brand mark.</footer>
+  </main>
+
+  <dialog class="dialog ds-dialog" id="foundationDialog" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
+    <h2 id="dialogTitle">Example confirmation</h2><p id="dialogDescription">This is a design-system example. No overlays or saved data will be changed.</p>
+    <div class="dialog-actions"><button class="secondary" data-close-dialog autofocus>Cancel</button><button class="danger" data-close-dialog>Confirm example</button></div>
+  </dialog>
+</body>
+</html>

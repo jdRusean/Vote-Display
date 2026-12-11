@@ -1,0 +1,43 @@
+[
+ {
+  "name": "Dark, Ube and Café themes change Studio colors",
+  "result": "PASS",
+  "detail": {
+   "ube": {
+    "studio": "rgb(255, 244, 230)",
+    "overlay": "#181b26 | #f7f5fc | rgb(24, 27, 38) | ube"
+   },
+   "cafe": {
+    "studio": "rgb(246, 239, 229)",
+    "overlay": "#181b26 | #f7f5fc | rgb(24, 27, 38) | cafe"
+   },
+   "dark": {
+    "studio": "rgb(16, 17, 22)",
+    "overlay": "#181b26 | #f7f5fc | rgb(24, 27, 38) | dark"
+   }
+  }
+ },
+ {
+  "name": "Broadcast overlay colors stay the same under every Studio theme",
+  "result": "PASS",
+  "detail": {
+   "ube": {
+    "studio": "rgb(255, 244, 230)",
+    "overlay": "#181b26 | #f7f5fc | rgb(24, 27, 38) | ube"
+   },
+   "cafe": {
+    "studio": "rgb(246, 239, 229)",
+    "overlay": "#181b26 | #f7f5fc | rgb(24, 27, 38) | cafe"
+   },
+   "dark": {
+    "studio": "rgb(16, 17, 22)",
+    "overlay": "#181b26 | #f7f5fc | rgb(24, 27, 38) | dark"
+   }
+  }
+ },
+ {
+  "name": "Theme choice persists in this profile",
+  "result": "PASS",
+  "detail": null
+ }
+]

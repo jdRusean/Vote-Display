@@ -1,0 +1,22 @@
+{
+  "name": "vote-stream-overlay",
+  "version": "0.2.5",
+  "productName": "Vote Stream Studio",
+  "main": "desktop/main.js",
+  "private": true,
+  "description": "Desktop voting overlays with Google Sheets, transparent windows, and OBS support",
+  "scripts": {
+    "start": "electron .",
+    "start:web": "node server.js",
+    "test": "node --test",
+    "package:win": "node scripts/package-desktop.cjs",
+    "postinstall": "node node_modules/electron/install.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "44.9.1"
+  }
+}

@@ -1,0 +1,170 @@
+[
+ {
+  "name": "CSV results: quoted comma, case/space-insensitive Aria, blanks excluded, HTML/formula text kept as plain answers",
+  "result": "PASS",
+  "detail": {
+   "total": 8,
+   "chars": [
+    [
+     "Aria",
+     2
+    ],
+    [
+     "Kael, the Bold",
+     1
+    ],
+    [
+     "Zoë 🐉",
+     1
+    ],
+    [
+     "<img src=x onerror=alert(1)>",
+     1
+    ],
+    [
+     "=HYPERLINK(http://x)",
+     1
+    ],
+    [
+     "multi\nline answer",
+     1
+    ],
+    [
+     "李小龍",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "Clicking tile “Character showdown — QA ✨ 李小龍 🐉” opens its own editor",
+  "result": "PASS",
+  "detail": {
+   "sel": "0c9b6ae4-a86c-4388-b65b-516ebeec6554",
+   "title": "Character showdown — QA ✨ 李小龍 🐉",
+   "field": "Character showdown — QA ✨ 李小龍 🐉",
+   "saveState": "All changes saved"
+  }
+ },
+ {
+  "name": "Opening “Character showdown — QA ✨ 李小龍 🐉” without edits leaves it unchanged",
+  "result": "PASS",
+  "detail": {
+   "before": "2026-12-10T18:13:19.421Z",
+   "after": "2026-12-10T18:13:19.421Z"
+  }
+ },
+ {
+  "name": "Clicking tile “Best map vote” opens its own editor",
+  "result": "PASS",
+  "detail": {
+   "sel": "478a20d3-618f-4135-bbc8-162d545cf234",
+   "title": "Best map vote",
+   "field": "Best map vote",
+   "saveState": "All changes saved"
+  }
+ },
+ {
+  "name": "Opening “Best map vote” without edits leaves it unchanged",
+  "result": "PASS",
+  "detail": {
+   "before": "2026-12-10T18:13:19.517Z",
+   "after": "2026-12-10T18:13:19.517Z"
+  }
+ },
+ {
+  "name": "Clicking tile “CSV winner” opens its own editor",
+  "result": "PASS",
+  "detail": {
+   "sel": "b18f39a9-e9fc-4e79-9447-3b4edf449aa1",
+   "title": "CSV winner",
+   "field": "CSV winner",
+   "saveState": "All changes saved"
+  }
+ },
+ {
+  "name": "Opening “CSV winner” without edits leaves it unchanged",
+  "result": "PASS",
+  "detail": {
+   "before": "2026-12-10T18:13:19.611Z",
+   "after": "2026-12-10T18:13:19.611Z"
+  }
+ },
+ {
+  "name": "Enter on a focused tile opens its editor",
+  "result": "PASS",
+  "detail": null
+ },
+ {
+  "name": "Three-dot menu opens",
+  "result": "PASS",
+  "detail": null
+ },
+ {
+  "name": "Esc closes the menu and returns focus to its button",
+  "result": "PASS",
+  "detail": {
+   "open": false,
+   "focus": true
+  }
+ },
+ {
+  "name": "Clicking outside closes the menu",
+  "result": "PASS",
+  "detail": null
+ },
+ {
+  "name": "Menu → Edit overlay opens that overlay",
+  "result": "PASS",
+  "detail": null
+ },
+ {
+  "name": "Delete asks for confirmation in a modal dialog with Cancel focused first",
+  "result": "PASS",
+  "detail": {
+   "title": "Delete this overlay?",
+   "copy": "Delete “CSV winner”? This cannot be undone.",
+   "focus": "Cancel",
+   "modal": true
+  }
+ },
+ {
+  "name": "Cancel keeps the overlay",
+  "result": "PASS",
+  "detail": {
+   "exists": true,
+   "dialog": false,
+   "focus": "<summary aria-label=\"More options for CSV winner\" title=\"More options\"><svg clas"
+  }
+ },
+ {
+  "name": "Focus returns to the menu after Cancel",
+  "result": "PASS",
+  "detail": "<summary aria-label=\"More options for CSV winner\" title=\"More options\"><svg clas"
+ },
+ {
+  "name": "After Esc on the dialog, the three-dot menu is left open behind it",
+  "result": "NOT TESTED",
+  "detail": true
+ },
+ {
+  "name": "Escape closes the dialog without deleting",
+  "result": "PASS",
+  "detail": null
+ },
+ {
+  "name": "Confirm deletes the overlay from the dashboard and disk",
+  "result": "PASS",
+  "detail": "Overlay deleted."
+ },
+ {
+  "name": "Editor trash button: Cancel keeps overlay and returns focus to the trash button",
+  "result": "PASS",
+  "detail": true
+ },
+ {
+  "name": "Removing a source that overlays use is refused with a clear message",
+  "result": "PASS",
+  "detail": "Delete overlays using this source first"
+ }
+]

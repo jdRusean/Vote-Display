@@ -1,0 +1,39 @@
+[
+ {
+  "name": "Connect rejects a Forms link with a message",
+  "result": "PASS",
+  "detail": "Paste a Google Sheets URL"
+ },
+ {
+  "name": "Connect rejects an unknown Sheet with a message",
+  "result": "PASS",
+  "detail": "This Google Sheet was not found. It may have been deleted, or the link is wrong."
+ },
+ {
+  "name": "Connect a 10,000-row Google Sheet (fake API) and show its source card",
+  "result": "PASS",
+  "detail": {
+   "ms": 71,
+   "notice": "Google Sheet connected. Choose a question in a new overlay."
+  }
+ },
+ {
+  "name": "Import a CSV with quotes, commas, blanks, emoji and newlines",
+  "result": "PASS",
+  "detail": "CSV imported for preview."
+ },
+ {
+  "name": "Sources listed",
+  "result": "PASS",
+  "detail": [
+   [
+    "78006d84-6c8e-43cb-8b1e-e301bce035db",
+    "QA Ten Thousand (Responses)"
+   ],
+   [
+    "dad4f369-378d-4b8f-af90-c9d615301e2c",
+    "tricky.csv"
+   ]
+  ]
+ }
+]

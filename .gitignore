@@ -1,0 +1,19 @@
+data/
+/dist/
+config/google-oauth.json
+portable/
+node_modules/
+.desktop-test/
+
+# Too large for GitHub (100 MB file limit) or generated
+github-upload/*.zip
+promo-video/models/
+promo-video/build/
+promo-video/*.mp4
+*.zip
+
+# QA: private keys, test profiles (fake tokens), backups
+qa/harness/certs/*.key
+qa/profiles/
+qa/backup-original/
+qa/results/*.log

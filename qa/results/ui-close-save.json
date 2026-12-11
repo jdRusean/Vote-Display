@@ -1,0 +1,37 @@
+[
+ {
+  "name": "Closing Studio with the window X quits the app (and its overlay windows)",
+  "result": "PASS"
+ },
+ {
+  "name": "An edit made 0.1 s before closing the window is saved",
+  "result": "PASS",
+  "detail": {
+   "onDisk": "Closed right after typing"
+  }
+ },
+ {
+  "name": "Force-killing the app during a save leaves projects.json readable (atomic write, no temp files left)",
+  "result": "PASS",
+  "detail": {
+   "onDisk": "Killed during save"
+  }
+ },
+ {
+  "name": "After reopening, all saved overlays, theme and last saved title are present",
+  "result": "PASS",
+  "detail": {
+   "onDisk": 2,
+   "dashboardTiles": 2,
+   "theme": "dark",
+   "title": "Killed during save"
+  }
+ },
+ {
+  "name": "“Don’t show today” keeps the tutorial hidden after restarting",
+  "result": "PASS",
+  "detail": {
+   "tutorialShown": false
+  }
+ }
+]

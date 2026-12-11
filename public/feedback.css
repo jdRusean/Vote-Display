@@ -1,0 +1,10 @@
+/* Feedback floats above the workspace without resizing the approved editor. */
+.notice { position: fixed; top: 76px; right: var(--space-6); z-index: var(--z-dialog); display: flex; align-items: flex-start; gap: var(--space-3); width: min(430px,calc(100vw - var(--space-8))); margin: 0; padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-medium); animation: dialog-enter var(--motion-dialog) var(--ease-enter); }
+.feedback-symbol { display: grid; place-items: center; width: 28px; min-height: 32px; flex: none; }
+.feedback-copy { flex: 1; min-width: 0; align-self: center; overflow-wrap: anywhere; }
+.notice .icon-button { --button-color: currentColor; --button-height: 28px; flex: none; }
+.confirmation-dialog { width: 420px; }
+.confirmation-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: var(--space-4); border-radius: var(--radius-medium); background: var(--color-warning-background); color: var(--color-warning); }
+.confirmation-dialog p { margin: 0; font-size: var(--font-size-body); color: var(--color-text-secondary); line-height: var(--line-height-body); overflow-wrap: anywhere; }
+.confirmation-dialog .dialog-actions { padding-top: var(--space-5); margin-top: var(--space-5); border-top: var(--border-width) solid var(--color-separator); }
+@media (prefers-reduced-motion: reduce) { .notice { animation: none; } }

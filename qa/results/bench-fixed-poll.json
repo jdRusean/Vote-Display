@@ -1,0 +1,110 @@
+{
+ "state": {
+  "configured": true,
+  "signedIn": true
+ },
+ "polling": [
+  {
+   "overlays": 1,
+   "seconds": 60,
+   "appPolls": 15,
+   "googleValueCalls": 8,
+   "googleCallsPerMin": 8,
+   "googleMB": 5.09,
+   "maxConcurrentGoogle": 1,
+   "server": {
+    "samples": 60,
+    "cpuAvg": 0.4,
+    "cpuMax": 7.8,
+    "rssStart": 69.3,
+    "rssEnd": 76.2,
+    "rssMax": 76.2
+   }
+  },
+  {
+   "overlays": 2,
+   "seconds": 60,
+   "appPolls": 30,
+   "googleValueCalls": 8,
+   "googleCallsPerMin": 8,
+   "googleMB": 5.09,
+   "maxConcurrentGoogle": 1,
+   "server": {
+    "samples": 61,
+    "cpuAvg": 0.5,
+    "cpuMax": 7.8,
+    "rssStart": 76.4,
+    "rssEnd": 76,
+    "rssMax": 79.3
+   }
+  },
+  {
+   "overlays": 3,
+   "seconds": 60,
+   "appPolls": 45,
+   "googleValueCalls": 8,
+   "googleCallsPerMin": 8,
+   "googleMB": 5.09,
+   "maxConcurrentGoogle": 1,
+   "server": {
+    "samples": 60,
+    "cpuAvg": 0.5,
+    "cpuMax": 7.8,
+    "rssStart": 77,
+    "rssEnd": 80.8,
+    "rssMax": 80.8
+   }
+  },
+  {
+   "overlays": 6,
+   "seconds": 60,
+   "appPolls": 90,
+   "googleValueCalls": 8,
+   "googleCallsPerMin": 8,
+   "googleMB": 5.09,
+   "maxConcurrentGoogle": 1,
+   "server": {
+    "samples": 60,
+    "cpuAvg": 0.6,
+    "cpuMax": 4.7,
+    "rssStart": 78.1,
+    "rssEnd": 96,
+    "rssMax": 96
+   }
+  }
+ ],
+ "pollIds": [
+  "4edf196a-81c1-424b-9f28-33364c4b8757",
+  "4d8671ac-bea1-41df-8af2-0d8082b9dc98",
+  "2ff5eaad-1c26-44a2-bbd7-8d6ae2ea7c4d",
+  "5800e0e1-d6c8-4f6a-adc5-04f829ecbadd",
+  "906d7d5a-c9a4-4086-b48d-a55fd69532bc",
+  "78137818-33c4-4dcb-b6e3-4a98120770bf"
+ ],
+ "multisheet": [
+  {
+   "distinctSheets": 1,
+   "appPolls": 15,
+   "googleReadsPerMin": 8
+  },
+  {
+   "distinctSheets": 3,
+   "appPolls": 45,
+   "googleReadsPerMin": 24
+  },
+  {
+   "distinctSheets": 6,
+   "appPolls": 90,
+   "googleReadsPerMin": 30
+  }
+ ],
+ "serverOverall": {
+  "samples": 534,
+  "cpuAvg": 0.4,
+  "cpuMax": 26.6,
+  "rssStart": 66.5,
+  "rssEnd": 97.3,
+  "rssMax": 103
+ },
+ "serverStderr": []
+}

@@ -1,0 +1,278 @@
+{
+ "state": {
+  "configured": true,
+  "signedIn": true
+ },
+ "sizes": [
+  {
+   "rows": 0,
+   "connectMs": 280.3,
+   "scanMs": 6.5,
+   "scanBytes": 330,
+   "responseCount": 0,
+   "answersListed": 0,
+   "resultsWarmMs": 2,
+   "resultsColdMs": 4.5,
+   "resultsBytes": 1158,
+   "total": 0,
+   "shown": 5,
+   "unmatched": 0,
+   "googleCalls": {
+    "token": 1,
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 146
+  },
+  {
+   "rows": 1,
+   "connectMs": 3.4,
+   "scanMs": 4.8,
+   "scanBytes": 488,
+   "responseCount": 1,
+   "answersListed": 1,
+   "resultsWarmMs": 0.9,
+   "resultsColdMs": 7.3,
+   "resultsBytes": 1160,
+   "total": 1,
+   "shown": 5,
+   "unmatched": 0,
+   "googleCalls": {
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 216
+  },
+  {
+   "rows": 100,
+   "connectMs": 3.5,
+   "scanMs": 3.6,
+   "scanBytes": 7655,
+   "responseCount": 100,
+   "answersListed": 17,
+   "resultsWarmMs": 11.3,
+   "resultsColdMs": 4.6,
+   "resultsBytes": 1957,
+   "total": 98,
+   "shown": 9,
+   "unmatched": 4,
+   "googleCalls": {
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 6639
+  },
+  {
+   "rows": 1000,
+   "connectMs": 3,
+   "scanMs": 5.7,
+   "scanBytes": 8141,
+   "responseCount": 1000,
+   "answersListed": 25,
+   "resultsWarmMs": 1.4,
+   "resultsColdMs": 3.2,
+   "resultsBytes": 3861,
+   "total": 982,
+   "shown": 17,
+   "unmatched": 12,
+   "googleCalls": {
+    "describe": 2,
+    "values": 1
+   },
+   "sheetDownloadBytes": 66358
+  },
+  {
+   "rows": 10000,
+   "connectMs": 5.1,
+   "scanMs": 27.1,
+   "scanBytes": 8263,
+   "responseCount": 10000,
+   "answersListed": 26,
+   "resultsWarmMs": 7,
+   "resultsColdMs": 6.3,
+   "resultsBytes": 4089,
+   "total": 9810,
+   "shown": 18,
+   "unmatched": 13,
+   "googleCalls": {
+    "describe": 2,
+    "values": 1
+   },
+   "sheetDownloadBytes": 673557
+  },
+  {
+   "rows": 50000,
+   "connectMs": 5.9,
+   "scanMs": 100.6,
+   "scanBytes": 8288,
+   "responseCount": 50000,
+   "answersListed": 26,
+   "resultsWarmMs": 10.9,
+   "resultsColdMs": 24.6,
+   "resultsBytes": 4121,
+   "total": 49023,
+   "shown": 18,
+   "unmatched": 13,
+   "googleCalls": {
+    "describe": 2,
+    "values": 1
+   },
+   "sheetDownloadBytes": 3409737
+  },
+  {
+   "rows": "10k-distinct",
+   "connectMs": 4.9,
+   "scanMs": 27.1,
+   "scanBytes": 11202,
+   "responseCount": 10000,
+   "answersListed": 100,
+   "resultsWarmMs": 14.7,
+   "resultsColdMs": 17.1,
+   "resultsBytes": 36930,
+   "total": 9803,
+   "shown": 200,
+   "unmatched": 50,
+   "googleCalls": {
+    "describe": 2,
+    "values": 1
+   },
+   "sheetDownloadBytes": 803021
+  },
+  {
+   "rows": "10k-600choices",
+   "connectMs": 5.1,
+   "scanMs": 26.7,
+   "scanBytes": 10860,
+   "responseCount": 10000,
+   "answersListed": 100,
+   "resultsWarmMs": 8.9,
+   "resultsColdMs": 9.2,
+   "resultsBytes": 36015,
+   "total": 9805,
+   "shown": 200,
+   "unmatched": 50,
+   "googleCalls": {
+    "describe": 2,
+    "values": 1
+   },
+   "sheetDownloadBytes": 738527
+  }
+ ],
+ "slow": [
+  {
+   "latencyMs": 6000,
+   "overlays": 3,
+   "appPolls": 21,
+   "googleValueCalls": 3,
+   "maxConcurrentGoogle": 1,
+   "resultMsMin": 3,
+   "resultMsMax": 6024.4
+  },
+  {
+   "latencyMs": 12000,
+   "overlays": 3,
+   "appPolls": 15,
+   "googleValueCalls": 3,
+   "maxConcurrentGoogle": 1,
+   "resultMsMin": 3.4,
+   "resultMsMax": 12021.2
+  }
+ ],
+ "race": {
+  "putStatus": [
+   200,
+   200
+  ],
+  "aTitle": "Race A edited",
+  "bTitle": "Race B edited",
+  "rapidLast": "Rapid 29"
+ },
+ "csv": [
+  {
+   "rows": 10000,
+   "chars": 441255,
+   "status": 201,
+   "ms": 29.4,
+   "scanMs": 16.3,
+   "resultsMs": 8.2,
+   "total": 8000,
+   "votes": [
+    [
+     "Kael",
+     2000
+    ],
+    [
+     "Aria, the Bright",
+     2000
+    ],
+    [
+     "Mira",
+     2000
+    ],
+    [
+     "Zoë 🐉",
+     2000
+    ]
+   ],
+   "stateMs": 6.9,
+   "projectsJsonKB": 1006
+  },
+  {
+   "rows": 20000,
+   "chars": 893585,
+   "status": 201,
+   "ms": 63,
+   "scanMs": 30.8,
+   "resultsMs": 27.8,
+   "total": 16000,
+   "votes": [
+    [
+     "Kael",
+     4000
+    ],
+    [
+     "Aria, the Bright",
+     4000
+    ],
+    [
+     "Mira",
+     4000
+    ],
+    [
+     "Zoë 🐉",
+     4000
+    ]
+   ],
+   "stateMs": 15.6,
+   "projectsJsonKB": 2978
+  },
+  {
+   "rows": 50000,
+   "chars": 2250585,
+   "status": 400,
+   "ms": 37,
+   "message": "CSV is too large"
+  }
+ ],
+ "security": {
+  "foreignOriginPost": 400,
+  "badHost": 403,
+  "pathTraversal": 400,
+  "imageNotImage": "Use a PNG, JPEG, WebP, or GIF image"
+ },
+ "serverOverall": {
+  "samples": 151,
+  "cpuAvg": 0.7,
+  "cpuMax": 17.2,
+  "rssStart": 55.6,
+  "rssEnd": 97.2,
+  "rssMax": 98
+ },
+ "serverStderr": [
+  "Error: CSV is too large",
+  "Error: This request must come from the local app",
+  "Error: Use the local app address",
+  "Error: Invalid asset",
+  "Error: Use a PNG, JPEG, WebP, or GIF image"
+ ]
+}

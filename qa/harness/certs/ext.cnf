@@ -1,0 +1,2 @@
+subjectAltName=DNS:sheets.googleapis.com,DNS:oauth2.googleapis.com
+extendedKeyUsage=serverAuth

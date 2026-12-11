@@ -1,0 +1,94 @@
+[
+ {
+  "name": "New overlay scans the Sheet, picks question 1 and seeds choices from answers",
+  "result": "PASS",
+  "detail": {
+   "scanMs": 2,
+   "title": "Favourite character?",
+   "tab": "Form Responses 1",
+   "column": 1,
+   "question": "Favourite character?",
+   "n": 19,
+   "names": [
+    "Kael",
+    "Aria",
+    "Mira",
+    "Juno",
+    "Rook",
+    "K.",
+    "Juno-chan",
+    "ｆｕｌｌｗｉｄｔｈ",
+    "=SUM(1,2)",
+    "🐉 Dragon",
+    "Ünïcødé Ñame",
+    "Ōkami",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "Name, with comma",
+    "🔥🔥",
+    "Quote \"q\" name",
+    "Zoë",
+    "李小龍",
+    "Ⅻ Roman"
+   ],
+   "id": "0c9b6ae4-a86c-4388-b65b-516ebeec6554",
+   "tabs": [
+    "Form Responses 1",
+    "Second tab"
+   ],
+   "cols": [
+    "Timestamp (60 answers seen)",
+    "Favourite character? (26 answers seen)",
+    "Best map? (3 answers seen)",
+    "Email Address (100 answers seen)",
+    "Comments (1 answers seen)"
+   ]
+  }
+ },
+ {
+  "name": "Seeding merges case and spacing variants (one Kael)",
+  "result": "PASS",
+  "detail": [
+   "Kael"
+  ]
+ },
+ {
+  "name": "Preview iframe shows results after first save",
+  "result": "PASS",
+  "detail": null
+ },
+ {
+  "name": "Changing the response tab rescans and reseeds choices",
+  "result": "PASS",
+  "detail": {
+   "tab": "Second tab",
+   "n": 5
+  }
+ },
+ {
+  "name": "Choosing another question column switches choices",
+  "result": "PASS",
+  "detail": {
+   "q": "Best map?",
+   "names": [
+    "Harbor",
+    "Ruins",
+    "Sky Gate"
+   ]
+  }
+ },
+ {
+  "name": "Bulk paste adds one choice per line and skips duplicates",
+  "result": "PASS",
+  "detail": {
+   "names": [
+    "Kael",
+    "Aria",
+    "Mira",
+    "Juno",
+    "Rook",
+    "Zero Votes"
+   ],
+   "notice": "6 choices added."
+  }
+ }
+]

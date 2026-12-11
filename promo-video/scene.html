@@ -1,0 +1,967 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Vote Stream Studio showcase</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1081px;overflow:hidden;background:#06070c;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#e9edf7;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#06070c}
+#bg{position:absolute;inset:0;background:radial-gradient(1000px 680px at 50% 44%,rgba(124,92,230,.26),rgba(40,22,80,.1) 52%,transparent 76%),radial-gradient(1400px 900px at 50% 110%,rgba(60,30,110,.25),transparent 70%),#07070e}
+#motes,#game,#grain{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#game{transform-origin:50% 45%}
+#world{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#desk{position:absolute;left:-700px;top:-500px;width:3320px;height:2080px;overflow:hidden;
+  background:radial-gradient(1100px 700px at 1200px 700px,#2a2463 0%,transparent 70%),radial-gradient(900px 700px at 2300px 1400px,#3d1f5c 0%,transparent 70%),radial-gradient(800px 600px at 900px 1600px,#13305a 0%,transparent 70%),#0c0f1f}
+.bokeh{position:absolute;border-radius:50%}
+#backlight{position:absolute;left:-60px;top:-120px;width:2040px;height:1320px;background:radial-gradient(closest-side,rgba(150,120,255,.22),rgba(110,80,220,.08) 55%,transparent 80%)}
+#taskbar{position:absolute;left:0;top:1032px;width:1920px;height:48px;background:linear-gradient(180deg,rgba(30,32,50,.9),rgba(18,20,34,.92));border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:center;align-items:center;gap:10px}
+.tb{width:34px;height:34px;border-radius:7px;background:rgba(255,255,255,.08)}
+.tb.on{position:relative}
+.tb.on:after{content:"";position:absolute;left:12px;bottom:-5px;width:10px;height:3px;border-radius:2px;background:#c9b6ff}
+#win{position:absolute;left:120px;top:36px;width:1680px;height:980px;border-radius:12px;overflow:hidden;background:#0b0e17;border:1px solid #2a3042;
+  box-shadow:0 2px 0 rgba(255,255,255,.04) inset,0 60px 140px rgba(0,0,0,.62),0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.4)}
+#titlebar{position:absolute;left:0;top:0;width:100%;height:34px;background:linear-gradient(180deg,#141827,#0e111b);display:flex;align-items:center;padding-left:12px;font-size:13px;color:#cfd5e6;gap:9px}
+#titlebar .ctl{position:absolute;top:0;width:46px;height:34px;display:flex;align-items:center;justify-content:center;color:#aab2c8;font-size:14px}
+#menubar{position:absolute;left:0;top:34px;width:100%;height:26px;background:#0e111b;display:flex;gap:16px;padding-left:12px;font-size:13px;color:#c3c9db;align-items:center;border-bottom:1px solid #1d2232}
+#side{position:absolute;left:0;top:60px;width:240px;height:920px;background:linear-gradient(180deg,#10131e,#0c0f19);border-right:1px solid #1d2232}
+#main{position:absolute;left:240px;top:60px;width:1440px;height:920px;background:radial-gradient(1200px 600px at 30% 0%,rgba(120,100,220,.06),transparent 70%)}
+#topbar{position:absolute;left:0;top:0;width:1440px;height:64px;border-bottom:1px solid #1d2232;display:flex;align-items:center;padding:0 28px;font-size:14px;background:rgba(11,14,23,.85);z-index:5}
+.pill{border:1px solid #2b3245;border-radius:9px;padding:7px 13px;font-size:13.5px;color:#dfe4f1;background:linear-gradient(180deg,#1a1f2e,#141927)}
+.eyebrow{font-size:12.5px;letter-spacing:.11em;color:#b9a6ff;font-weight:600}
+.muted{color:#8e97ad}
+.navitem{position:absolute;left:16px;width:208px;height:40px;border-radius:10px;display:flex;align-items:center;gap:11px;padding-left:14px;font-size:14.5px;color:#cdd3e3}
+.view{position:absolute;left:0;top:64px;width:1440px;height:856px;overflow:hidden}
+.card{position:absolute;top:250px;width:436px;height:400px;border-radius:16px;background:linear-gradient(180deg,#161b2a,#121624);border:1px solid #262c3d;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 28px rgba(0,0,0,.32)}
+.card .pv{position:absolute;left:0;top:0;width:100%;height:190px;background:linear-gradient(180deg,#121726,#0e121d);border-bottom:1px solid #222839}
+.dots{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:9px;border:1px solid #2b3245;background:#161b29;display:flex;align-items:center;justify-content:center;color:#cfd5e6;font-size:20px;line-height:1}
+.chip{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:600}
+.btn{position:absolute;height:42px;border-radius:10px;border:1px solid #2f3649;background:linear-gradient(180deg,#1f2536,#191e2d);display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;color:#eef1f8;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 2px 6px rgba(0,0,0,.25)}
+.mini{position:absolute;display:flex;align-items:center;gap:10px;font-size:13px;color:#cfd5e6}
+.tile{width:26px;height:26px;border-radius:6px;border:1.5px solid;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;background:#121624}
+.panel{position:absolute;border-radius:16px;background:linear-gradient(180deg,#151a29,#111522);border:1px solid #232a3c;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 14px 34px rgba(0,0,0,.3)}
+.lbl{position:absolute;left:24px;font-size:14px;font-weight:600;color:#dfe4f1}
+.sw{position:absolute;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.14);box-shadow:0 3px 8px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.15) inset}
+.ring{position:absolute;width:56px;height:56px;border-radius:50%;border:2.5px solid #c9b6ff;box-shadow:0 0 14px rgba(201,182,255,.35)}
+.field{position:absolute;height:42px;border-radius:9px;border:1px solid #2f3649;background:#0e121d;display:flex;align-items:center;padding-left:14px;font-size:15px;color:#eef1f8;box-shadow:0 1px 2px rgba(0,0,0,.4) inset}
+.kicker{font-size:12px;letter-spacing:.12em;color:#9aa3ba;font-weight:700}
+#pv{position:absolute;left:20px;top:70px;width:760px;height:540px;border-radius:14px;overflow:hidden;
+  background-color:#151925;background-image:linear-gradient(45deg,#1b2030 25%,transparent 25%,transparent 75%,#1b2030 75%),linear-gradient(45deg,#1b2030 25%,transparent 25%,transparent 75%,#1b2030 75%);background-size:28px 28px;background-position:0 0,14px 14px;border:1px solid #262c3d;box-shadow:0 2px 10px rgba(0,0,0,.45) inset}
+.sheetIcon{display:inline-block;width:18px;height:22px;border-radius:3px;background:#1e8e4e;position:relative;vertical-align:middle}
+.sheetIcon:after{content:"";position:absolute;left:4px;top:7px;width:10px;height:10px;background:linear-gradient(#fff,#fff) 0 0/10px 2px no-repeat,linear-gradient(#fff,#fff) 0 4px/10px 2px no-repeat,linear-gradient(#fff,#fff) 0 8px/10px 2px no-repeat,linear-gradient(#fff,#fff) 4px 0/2px 10px no-repeat;opacity:.95}
+/* overlay */
+#ov{position:absolute;left:0;top:0;width:760px;height:560px;transform-origin:0 0}
+#ov .box{position:absolute;border-radius:14px;border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 16px 36px rgba(0,0,0,.42),0 3px 8px rgba(0,0,0,.3)}
+.ch{position:absolute;left:0;top:0;width:0;height:0}
+.ch>div{position:absolute}
+.ch .halo{border-radius:40px;background:radial-gradient(closest-side,rgba(255,200,80,.45),rgba(255,180,60,.12) 60%,transparent)}
+.ch .bgc{border-radius:14px;border:2px solid rgba(255,255,255,.08)}
+.ch .por{overflow:hidden;background:#1a1f2e;border-style:solid}
+.ch .por .ph,.ch .por .im,.ch .por .shade{position:absolute;inset:0;background-size:cover;background-position:center}
+.ch .por .ph{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.ch .por .shade{background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 30%,transparent 62%,rgba(8,6,18,.45))}
+.ch .nm,.ch .pc,.ch .vt{white-space:nowrap;line-height:1}
+.ch .nm{font-weight:650;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ch .pc{font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.ch .rk{font-size:12px;font-weight:800;padding:3px 6px;border-radius:7px;background:rgba(10,12,20,.85);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.ch .tr{border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.35) inset}
+.ch .tr .fl{position:absolute;left:0;top:0;height:100%;border-radius:99px}
+.ch .tr .fl:after{content:"";position:absolute;right:0;top:0;width:24px;height:100%;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55))}
+.ch .plate{border-radius:10px;background:rgba(10,10,18,.72);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.ch .plus{font-size:20px;font-weight:800;color:#fff;padding:2px 9px;border-radius:9px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+#live{position:absolute;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#e9edf7;padding:5px 11px;border-radius:8px;background:rgba(10,12,20,.8);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#intro{position:absolute;left:0;top:0}
+#logoGlow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(170,130,255,.5),rgba(120,80,230,.16) 55%,transparent)}
+#logoFloor{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(150,110,255,.28),transparent)}
+#logo{position:absolute;left:0;top:0;overflow:visible}
+#wordmark{position:absolute;width:800px;text-align:center}
+#wordmark .a{font-size:46px;font-weight:800;letter-spacing:.18em;color:#f1ecff;text-shadow:0 0 24px rgba(170,140,255,.35)}
+#wordmark .b{font-size:22px;font-weight:500;letter-spacing:.5em;color:#b9a6ff;margin-top:6px}
+#crown{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+#cursor{position:absolute;left:0;top:0;width:30px;height:40px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+#ripple{position:absolute;width:44px;height:44px;border-radius:50%;border:2px solid #c9b6ff;box-shadow:0 0 12px rgba(201,182,255,.5)}
+#light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(1500px 1000px at 28% 12%,rgba(255,236,220,.07),transparent 62%)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 48%,transparent 60%,rgba(0,0,0,.38) 100%)}
+#grain{mix-blend-mode:overlay;opacity:.06}
+#fade{position:absolute;inset:0;background:#000;pointer-events:none}
+</style></head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <canvas id="motes" width="1920" height="1080"></canvas>
+  <canvas id="game" width="1920" height="1080"></canvas>
+  <div id="world"></div>
+  <div id="ov"></div>
+  <div id="intro"><div id="logoFloor"></div><div id="logoGlow"></div><svg id="logo" viewBox="0 0 100 100"></svg><div id="wordmark"><div class="a">VOTE STREAM</div><div class="b">STUDIO</div></div></div>
+  <svg id="crown" viewBox="0 0 40 28"></svg>
+  <div id="ripple"></div>
+  <svg id="cursor" viewBox="0 0 30 40"><path d="M3 2 L3 31 L10.5 24.5 L15.5 36 L20.5 33.8 L15.6 22.6 L25.5 22.2 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+  <div id="light"></div>
+  <div id="vig"></div>
+  <canvas id="grain" width="960" height="540"></canvas>
+  <div id="fade"></div>
+</div>
+<div id="marker" style="position:absolute;left:0;top:1080px;width:1920px;height:1px;background:#000;display:flex"></div>
+<script>
+'use strict';
+// ---------- math ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const easeIO5 = k => k < .5 ? 16 * Math.pow(k, 5) : 1 - Math.pow(-2 * k + 2, 5) / 2;
+const sine = k => -(Math.cos(Math.PI * k) - 1) / 2;
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const easeOut5 = k => 1 - Math.pow(1 - k, 5);
+const minJerk = k => k * k * k * (10 - 15 * k + 6 * k * k);
+// damped spring that settles exactly at k = 1 (small overshoot, no hard stop)
+const spring = (k, f = 9, d = 6) => k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.exp(-d * k) * Math.cos(f * k) * (1 - k);
+const backOut = (k, s = 1.5) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+const seg = (t, a, b, f = easeIO) => f(clamp((t - a) / (b - a)));
+const bump = (t, c, w) => Math.max(0, 1 - Math.abs(t - c) / w);
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, k) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], k))).join(',')})`; };
+const mixA = (a, b, k, al) => { const x = hex(a), y = hex(b); return `rgba(${x.map((v, i) => Math.round(lerp(v, y[i], k))).join(',')},${al})`; };
+function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+const $ = id => document.getElementById(id);
+const el = (parent, cls, style = {}, html = '') => { const d = document.createElement('div'); if (cls) d.className = cls; Object.assign(d.style, style); d.innerHTML = html; parent.appendChild(d); return d; };
+const S = (node, props) => { for (const k in props) node.style[k] = props[k]; };
+const px = v => v.toFixed(2) + 'px';
+let TL = null;
+
+// ---------- timing (seconds) ----------
+const T = {
+  pull: [4.6, 6.6], scroll1: [6.9, 8.4], urlClick: 9.65, paste: 10.15, connect: 10.9, connected: 11.5,
+  scroll2: [11.55, 12.35], preview: [11.8, 12.6], rowScan: [12.25, 13.8], scroll3: [13.9, 15.4],
+  menuClick: 17.55, editClick: 18.25, toEdit: [18.3, 19.35],
+  pop: { K: 20.38, A: 20.86, M: 21.34, J: 21.82 }, upClicks: { K: 20.3, A: 20.78, M: 21.26, J: 21.74 },
+  tab: 22.1, cont: 22.7, font: 23.4, seg: 27.85, morph: 28.0, sameChars: [30.2, 30.95], sameVotes: 31.45,
+  toGame: [32.45, 34.3], swap: [40.35, 41.2], crownFly: [40.6, 41.5], lead: [40.75, 41.5],
+  outro: 42.25, finalCrown: [44.7, 45.7], end: 48.5
+};
+
+// ---------- artwork ----------
+const CROWN = `<path d="M4 23 L2 7 L12 15 L20 3 L28 15 L38 7 L36 23 Z" fill="url(#cg)" stroke="#a86d06" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M20 3 L20 23 L28 15 Z" fill="#ffffff" opacity=".18"/>
+<ellipse cx="20" cy="23.5" rx="16.5" ry="3.2" fill="url(#cb)"/>
+<circle cx="2.2" cy="6.4" r="2.6" fill="url(#cg)"/><circle cx="20" cy="2.6" r="2.6" fill="url(#cg)"/><circle cx="37.8" cy="6.4" r="2.6" fill="url(#cg)"/>`;
+const CROWN_DEFS = `<linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a21a"/></linearGradient>
+<linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b733"/><stop offset="1" stop-color="#c77c0a"/></linearGradient>`;
+const V_LEFT = 'M17 37 L30 37 L57 83 L44 83 Z';
+const V_RIGHT = 'M70 37 L83 37 L56 83 L43 83 Z';
+function logoMarkup(idp) {
+  return `<defs>${CROWN_DEFS.replaceAll('"cg"', `"cg${idp}"`).replaceAll('"cb"', `"cb${idp}"`)}
+  <linearGradient id="tile${idp}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d1c52"/><stop offset="1" stop-color="#120a26"/></linearGradient>
+  <linearGradient id="vl${idp}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b2ff"/><stop offset="1" stop-color="#7e58e0"/></linearGradient>
+  <linearGradient id="vr${idp}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece2ff"/><stop offset="1" stop-color="#ab8cf6"/></linearGradient>
+  <linearGradient id="sh${idp}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <clipPath id="clip${idp}"><rect x="4" y="4" width="92" height="92" rx="21"/></clipPath>
+  <filter id="gl${idp}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+  <g class="tileg"><rect x="4" y="4" width="92" height="92" rx="21" fill="url(#tile${idp})" stroke="#9d7bff" stroke-width="1.6"/>
+    <rect x="4" y="4" width="92" height="92" rx="21" fill="none" stroke="#b79cff" stroke-width="3" opacity=".35" filter="url(#gl${idp})"/>
+    <rect x="5" y="5" width="90" height="40" rx="20" fill="#fff" opacity=".04"/></g>
+  <g class="fillg"><path d="${V_LEFT}" fill="url(#vl${idp})"/><path d="${V_RIGHT}" fill="url(#vr${idp})"/></g>
+  <g class="lineg" fill="none" stroke="#cdb8ff" stroke-width=".9" stroke-linejoin="round">
+    <path class="ln1" d="${V_LEFT}" pathLength="100"/><path class="ln2" d="${V_RIGHT}" pathLength="100"/></g>
+  <g class="lineglow" fill="none" stroke="#b49bff" stroke-width="2.6" opacity=".45" filter="url(#gl${idp})">
+    <path class="ln1" d="${V_LEFT}" pathLength="100"/><path class="ln2" d="${V_RIGHT}" pathLength="100"/></g>
+  <g clip-path="url(#clip${idp})"><rect class="sheen" x="-60" y="-20" width="40" height="140" fill="url(#sh${idp})" transform="rotate(20 50 50)"/></g>
+  <g class="crowng" transform="translate(30 6)">${CROWN.replaceAll('url(#cg)', `url(#cg${idp})`).replaceAll('url(#cb)', `url(#cb${idp})`)}</g>`;
+}
+const staticLogo = (size, idp) => `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="display:block">${logoMarkup(idp)}</svg>`;
+
+const CH = {
+  K: { name: 'Kael', color: '#3fd0b0', skin: '#e9b48f', hair: '#1f2b47', hair2: '#2f4170', outfit: '#1d5c54', base: 9 },
+  A: { name: 'Aria', color: '#b48cff', skin: '#f6d2bd', hair: '#e8deff', hair2: '#b3a0ee', outfit: '#4d3596', base: 7 },
+  M: { name: 'Mira', color: '#ff6f8e', skin: '#f1c3a5', hair: '#ff93ad', hair2: '#e0607f', outfit: '#9c3352', base: 4 },
+  J: { name: 'Juno', color: '#ffb35c', skin: '#c98e69', hair: '#ff8f3a', hair2: '#d8661c', outfit: '#7a4313', base: 3 }
+};
+const ORDER = ['K', 'A', 'M', 'J'];
+function portrait(key) {
+  const c = CH[key];
+  const face = `<ellipse cx="88" cy="94" rx="33" ry="39" fill="${c.skin}"/>
+    <ellipse cx="96" cy="100" rx="22" ry="30" fill="#000" opacity=".05"/>
+    <ellipse cx="74" cy="100" rx="4.6" ry="6.2" fill="#231a2e"/><ellipse cx="102" cy="100" rx="4.6" ry="6.2" fill="#231a2e"/>
+    <circle cx="75.6" cy="97.6" r="1.6" fill="#fff"/><circle cx="103.6" cy="97.6" r="1.6" fill="#fff"/>
+    <ellipse cx="68" cy="112" rx="6" ry="3" fill="#ff7a8a" opacity=".28"/><ellipse cx="108" cy="112" rx="6" ry="3" fill="#ff7a8a" opacity=".28"/>
+    <path d="M82 119 Q88 124 94 119" stroke="#7a3b3b" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const body = `<rect x="77" y="118" width="22" height="30" rx="8" fill="${c.skin}"/><rect x="77" y="126" width="22" height="10" fill="#000" opacity=".14"/>
+    <path d="M14 200 C20 158 54 140 88 140 C122 140 156 158 162 200 Z" fill="${c.outfit}"/>
+    <path d="M14 200 C20 158 54 140 88 140 C70 150 50 170 46 200 Z" fill="#fff" opacity=".07"/>
+    <path d="M70 141 L88 164 L106 141" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>`;
+  let back = '', front = '', extra = '';
+  if (key === 'A') {
+    back = `<path d="M46 92 C44 50 70 40 88 40 C110 40 134 52 130 96 C132 130 140 160 128 176 C116 150 112 130 110 118 L66 118 C64 132 58 156 46 176 C36 160 46 128 46 92 Z" fill="${c.hair2}"/>`;
+    front = `<path d="M52 92 C52 60 70 48 90 48 C112 48 126 62 124 92 C116 78 104 66 92 64 C88 78 72 86 52 92 Z" fill="${c.hair}"/>`;
+    extra = `<path d="M60 64 Q88 52 116 64" stroke="#f3c34a" stroke-width="3" fill="none"/><path d="M88 50 l3.4 7 7.6 1 -5.5 5.2 1.4 7.6 -6.9 -3.7 -6.9 3.7 1.4 -7.6 -5.5 -5.2 7.6 -1z" fill="#ffd966"/>`;
+  } else if (key === 'K') {
+    back = `<path d="M54 96 C50 62 66 46 88 46 C112 46 128 62 122 98 Z" fill="${c.hair}"/>`;
+    front = `<path d="M50 84 L56 46 L66 62 L72 34 L82 56 L92 30 L98 56 L110 36 L112 60 L126 48 L124 86 C112 70 98 68 88 70 C76 70 62 74 50 84 Z" fill="${c.hair}"/><path d="M72 34 L82 56 L76 58 Z M92 30 L98 56 L91 56 Z" fill="${c.hair2}"/>`;
+    extra = `<rect x="54" y="74" width="68" height="8" rx="3" fill="${c.color}"/><path d="M122 78 L140 70 L136 84 Z" fill="${c.color}"/>`;
+  } else if (key === 'M') {
+    back = `<path d="M46 96 C44 56 66 44 88 44 C112 44 132 56 130 96 L132 128 C120 134 108 132 104 126 L72 126 C68 132 56 134 44 128 Z" fill="${c.hair2}"/>`;
+    front = `<path d="M52 96 C50 60 68 50 88 50 C110 50 126 60 124 96 L120 82 L112 90 L106 78 L98 88 L92 76 L84 88 L78 78 L70 90 L64 80 L58 92 Z" fill="${c.hair}"/>`;
+    extra = `<g transform="translate(118 70)"><circle r="6" cx="0" cy="-7" fill="#fff2f6"/><circle r="6" cx="7" cy="0" fill="#fff2f6"/><circle r="6" cx="0" cy="7" fill="#fff2f6"/><circle r="6" cx="-7" cy="0" fill="#fff2f6"/><circle r="4" fill="#ffcf4d"/></g>`;
+  } else {
+    back = `<path d="M118 56 C142 40 156 58 150 90 C146 112 138 120 132 132 C134 108 130 86 118 74 Z" fill="${c.hair2}"/><path d="M54 96 C50 60 66 46 88 46 C112 46 126 60 122 96 Z" fill="${c.hair2}"/>`;
+    front = `<path d="M52 90 C50 58 68 46 90 46 C110 46 126 58 124 90 C118 80 112 74 104 72 L100 80 L94 70 L86 80 L80 70 L72 80 L66 72 C60 76 56 82 52 90 Z" fill="${c.hair}"/>`;
+    extra = `<rect x="58" y="58" width="60" height="9" rx="4" fill="#3b2a1a"/><circle cx="74" cy="62" r="10" fill="#3b2a1a"/><circle cx="102" cy="62" r="10" fill="#3b2a1a"/><circle cx="74" cy="62" r="7" fill="#8fe3ff"/><circle cx="102" cy="62" r="7" fill="#8fe3ff"/><circle cx="71" cy="59" r="2" fill="#fff"/><circle cx="99" cy="59" r="2" fill="#fff"/>`;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 200" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.color}" stop-opacity=".95"/><stop offset="1" stop-color="#140f24"/></linearGradient>
+  <radialGradient id="r" cx=".38" cy=".3" r=".65"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="176" height="200" fill="url(#g)"/><rect width="176" height="200" fill="url(#r)"/>
+  <ellipse cx="96" cy="196" rx="80" ry="20" fill="#000" opacity=".25"/>
+  ${back}${body}${face}${front}${extra}</svg>`;
+  return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+}
+
+// ---------- build world ----------
+const W = {};
+function buildWorld() {
+  const world = $('world');
+  world.innerHTML = `<div id="desk"><div id="backlight"></div></div>
+  <div id="taskbar"><div class="tb"></div><div class="tb"></div><div class="tb"></div><div class="tb on">${staticLogo(34, 'tb')}</div><div class="tb"></div><div class="tb"></div></div>
+  <div id="win">
+    <div id="titlebar">${staticLogo(18, 'ti')}<span>Vote Stream Studio</span>
+      <div class="ctl" style="right:92px">&#8212;</div><div class="ctl" style="right:46px">&#9633;</div><div class="ctl" style="right:0">&#10005;</div></div>
+    <div id="menubar"><span>File</span><span>View</span><span>Help</span></div>
+    <div id="side">
+      <div id="sideLogo" class="abs" style="left:24px;top:24px;width:52px;height:52px">${staticLogo(52, 'sd')}</div>
+      <div class="abs" style="left:88px;top:30px;font-weight:800;font-size:16px;letter-spacing:.06em">VOTE STREAM</div>
+      <div class="abs muted" style="left:88px;top:54px;font-size:12.5px;letter-spacing:.04em">STUDIO / WORKSPACE</div>
+      <div class="abs muted" style="left:28px;top:122px;font-size:12.5px;letter-spacing:.1em;font-weight:600">CONTROL ROOM</div>
+      <div id="navHi" class="abs" style="left:16px;width:208px;height:40px;border-radius:10px;background:#262338;border-left:3px solid #b9a6ff"></div>
+      <div id="navOverview" class="navitem" style="top:148px">&#8962;&nbsp; Overview</div>
+      <div class="abs muted" style="left:28px;top:222px;font-size:12.5px;letter-spacing:.1em;font-weight:600">YOUR OVERLAYS 3</div><div class="abs muted" style="left:200px;top:216px;font-size:20px">+</div>
+      <div id="navShow" class="navitem" style="top:250px">&#9636;&nbsp; Character showdown</div>
+      <div class="navitem" style="top:294px">&#9636;&nbsp; Tonight's final round</div>
+      <div class="navitem" style="top:338px">&#9636;&nbsp; Boss fight MVP</div>
+      <div class="abs muted" style="left:24px;bottom:22px;font-size:13px"><span style="color:#7fd6a6">&#9679;</span>&nbsp; Desktop app · OBS ready</div>
+    </div>
+    <div id="main">
+      <div id="topbar"><span><b style="font-weight:600">Workspace</b> <span class="muted">&nbsp;/&nbsp;</span> <span id="crumb2">Overview</span></span>
+        <span style="margin-left:auto" class="muted">Theme</span>&nbsp;&nbsp;<span class="pill">Dark &#9662;</span>&nbsp;&nbsp;
+        <span class="pill">Overlay windows&nbsp; <b>0</b></span>&nbsp;&nbsp;<span class="pill">Practice tour</span>&nbsp;&nbsp;
+        <span class="pill" style="border-radius:99px"><span style="color:#7fd6a6">&#9679;</span> Google connected</span></div>
+      <div id="dash" class="view"><div id="dashIn" class="abs" style="left:0;top:0;width:1440px;height:1400px"></div></div>
+      <div id="edit" class="view"></div>
+    </div>
+  </div>`;
+  const desk = $('desk'), r = rnd(21);
+  W.bokeh = [];
+  for (let i = 0; i < 14; i++) {
+    const s = 60 + r() * 220, c = ['155,120,255', '90,140,255', '220,120,220', '120,200,255'][i % 4];
+    W.bokeh.push([el(desk, 'bokeh', { width: s + 'px', height: s + 'px', background: `radial-gradient(closest-side,rgba(${c},${.1 + r() * .12}),transparent)` }), r() * 3000, r() * 1900, r() * 6, .3 + r() * .5]);
+  }
+  Object.assign(W, { world, dash: $('dash'), dashIn: $('dashIn'), edit: $('edit'), crumb2: $('crumb2'), navHi: $('navHi'), sideLogo: $('sideLogo') });
+  buildDash(); buildEditor();
+}
+
+function miniBars(keys) {
+  return keys.map((k, i) => `<div class="mini" style="left:70px;top:${46 + i * 40}px;width:300px">
+    <div class="tile" style="border-color:${CH[k].color}">${CH[k].name[0]}</div><div style="width:260px"><div>${CH[k].name}</div>
+    <div style="height:5px;border-radius:9px;margin-top:5px;background:${CH[k].color};width:${[92, 74, 46][i]}%"></div></div></div>`).join('');
+}
+function buildDash() {
+  const d = W.dashIn;
+  d.innerHTML = `<div class="abs eyebrow" style="left:40px;top:36px">YOUR STREAM WORKSPACE</div>
+  <div class="abs" style="left:40px;top:58px;font-size:38px;font-weight:700;letter-spacing:-.01em">Ready for your next stream.</div>
+  <div class="abs muted" style="left:40px;top:112px;font-size:16px">Your overlays, ready whenever you are.</div>
+  <div class="btn" style="right:40px;top:56px;width:170px;height:46px;background:linear-gradient(180deg,#d6c7ff,#bba5ff);color:#1b1233;border:0;box-shadow:0 8px 22px rgba(170,140,255,.28)">+&nbsp; New overlay</div>
+  <div class="abs" style="left:40px;top:172px;font-size:23px;font-weight:650">Your overlays <span class="chip" style="background:#262c3d;color:#dfe4f1;margin-left:6px">3</span></div>
+  <div class="abs muted" style="left:40px;top:208px;font-size:14.5px">Open a result on your desktop, or use its menu to keep editing.</div>
+  <div class="abs muted" style="right:40px;top:184px;font-size:14px">&#9635;&nbsp; Made for OBS</div>`;
+  const cards = [
+    { title: 'Character showdown', q: "Who's your favourite character?", src: 'Stream poll (Responses)', kind: 'Health bars', mini: miniBars(['K', 'A', 'M']) },
+    { title: "Tonight's final round", q: 'Which challenge comes next?', src: 'Final round (Responses)', kind: 'Portrait cards',
+      mini: ['Q', 'R', 'S'].map((l, i) => `<div class="abs" style="left:${88 + i * 92}px;top:46px;width:76px;height:86px;border-radius:10px;border:2px solid ${['#6aa8ff', '#ffba69', '#dd82dc'][i]};display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800">${l}</div>`).join('') },
+    { title: 'Boss fight MVP', q: 'Who carried the raid?', src: 'Raid night (Responses)', kind: 'Health bars',
+      mini: ['#ff738b', '#51cfb5', '#9d85ff'].map((c, i) => `<div class="mini" style="left:70px;top:${46 + i * 40}px;width:300px"><div class="tile" style="border-color:${c}">${'TRV'[i]}</div><div style="width:260px"><div>${['Tank', 'Ranger', 'Visionary'][i]}</div><div style="height:5px;border-radius:9px;margin-top:5px;background:${c};width:${[80, 60, 40][i]}%"></div></div></div>`).join('') }
+  ];
+  cards.forEach((c, i) => {
+    const card = el(d, 'card', { left: `${40 + i * 462}px` });
+    card.innerHTML = `<div class="pv"><div class="abs muted" style="left:18px;top:18px;font-size:12px;letter-spacing:.12em">DESIGN PREVIEW</div>
+      <div class="dots" ${i === 0 ? 'id="dots1"' : ''}>&#8942;</div>${c.mini}
+      <div class="abs muted" style="right:16px;bottom:12px;font-size:12.5px">${c.kind}</div></div>
+      <div class="abs" style="left:22px;top:208px"><span class="chip" style="background:#173a33;color:#8fe8c8">&#9679; Google Sheets</span></div>
+      <div class="abs muted" style="right:22px;top:212px;font-size:13px">4 choices</div>
+      <div class="abs" style="left:22px;top:248px;font-size:23px;font-weight:650">${c.title}</div>
+      <div class="abs muted" style="left:22px;top:284px;font-size:14.5px">${c.q}</div>
+      <div class="abs" style="left:0;top:326px;width:100%;height:1px;background:#222839"></div>
+      <div class="abs muted" style="left:22px;top:352px;font-size:13.5px">&#9636;&nbsp; ${c.src}</div>
+      <div class="btn" style="right:18px;top:340px;width:150px">Open overlay &#8599;</div>`;
+    if (i === 0) W.card1 = card;
+  });
+  d.insertAdjacentHTML('beforeend', `<div id="menu" class="abs" style="left:250px;top:306px;width:210px;border-radius:12px;background:#1b2132;border:1px solid #30384d;box-shadow:0 22px 50px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.3);padding:6px;transform-origin:90% 0;z-index:4">
+    <div id="menuEdit" style="height:42px;border-radius:8px;display:flex;align-items:center;gap:10px;padding-left:12px;font-size:14.5px;color:#eef1f8">&#9998;&nbsp; Edit overlay</div>
+    <div style="height:42px;border-radius:8px;display:flex;align-items:center;gap:10px;padding-left:12px;font-size:14.5px;color:#ff8b9b">&#128465;&nbsp; Delete overlay</div></div>`);
+  // ---- connections & sources (mirrors the real dashboard section)
+  const rows = [['12/9/2026 20:01:14', 'K'], ['12/9/2026 20:01:32', 'A'], ['12/9/2026 20:02:05', 'M'], ['12/9/2026 20:02:41', 'A'], ['12/9/2026 20:03:10', 'K']];
+  d.insertAdjacentHTML('beforeend', `
+  <div class="abs" style="left:40px;top:688px;width:1360px;height:1px;background:#222839"></div>
+  <div class="abs" style="left:40px;top:706px;font-size:17px;font-weight:650"><span class="sheetIcon"></span>&nbsp;&nbsp;Connections &amp; sources <span id="srcCount" class="chip" style="background:#262c3d;color:#dfe4f1;margin-left:6px">0</span></div>
+  <div class="abs muted" style="right:40px;top:710px;font-size:14px">Google connected &nbsp;&#8963;</div>
+  <div class="panel" style="left:40px;top:752px;width:500px;height:226px">
+    <div class="abs kicker" style="left:24px;top:22px">01 / ACCOUNT</div>
+    <div class="abs" style="left:24px;top:44px;font-size:20px;font-weight:650">Google connection</div>
+    <div class="abs" style="left:24px;top:84px"><span class="chip" style="background:#173a33;color:#8fe8c8">&#10003; Connected on this computer</span></div>
+    <div class="abs muted" style="left:24px;top:120px;width:450px;font-size:13.5px;line-height:1.45">Your login is saved for future streams.</div>
+    <div class="btn" style="left:24px;top:160px;width:170px">Reconnect Google</div>
+    <div class="abs muted" style="left:214px;top:172px;font-size:14px">Sign out</div>
+  </div>
+  <div id="respPanel" class="panel" style="left:564px;top:752px;width:836px;height:226px">
+    <div class="abs kicker" style="left:24px;top:22px">02 / RESPONSES</div>
+    <div class="abs" style="left:24px;top:44px;font-size:20px;font-weight:650">Add a response source</div>
+    <div class="abs muted" style="left:24px;top:76px;font-size:14px">Connect the Google Sheet linked to your Form. We’ll find its questions.</div>
+    <div class="abs" style="left:24px;top:110px;font-size:13.5px;font-weight:600;color:#dfe4f1">Google Sheets URL</div>
+    <div id="urlField" class="field" style="left:24px;top:134px;width:640px;height:48px;font-size:15px;overflow:hidden">
+      <span id="urlPh" class="muted abs" style="left:14px">https://docs.google.com/spreadsheets/d/…</span>
+      <span id="urlText" class="abs" style="left:14px;white-space:nowrap">https://docs.google.com/spreadsheets/d/1vS9-stream-poll-responses/edit</span>
+      <div id="caret" class="abs" style="top:13px;width:2px;height:22px;background:#c9b6ff"></div></div>
+    <div id="connectBtn" class="btn" style="left:680px;top:134px;width:132px;height:48px;background:linear-gradient(180deg,#d6c7ff,#bba5ff);color:#1b1233;border:0;box-shadow:0 8px 20px rgba(170,140,255,.25)">
+      <span id="cbIdle">Connect</span><span id="cbBusy" class="abs" style="display:flex;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:#1b1233"></i><i style="width:7px;height:7px;border-radius:50%;background:#1b1233"></i><i style="width:7px;height:7px;border-radius:50%;background:#1b1233"></i></span><span id="cbDone" class="abs">&#10003; Connected</span></div>
+    <div class="abs muted" style="left:24px;top:196px;font-size:13px">Or import a CSV · design preview only</div>
+  </div>
+  <div class="abs" style="left:40px;top:1004px;font-size:16px;font-weight:650">Connected sources</div>
+  <div class="abs muted" style="right:40px;top:1006px;font-size:13.5px">One source can power several overlays</div>
+  <div id="srcEmpty" class="abs muted" style="left:40px;top:1046px;font-size:14px">No sources connected yet. Add a Sheet or CSV above.</div>
+  <div id="srcCard" class="abs" style="left:40px;top:1036px;width:1360px;height:66px;border-radius:14px;border:1px solid #2a3348;background:linear-gradient(180deg,#171d2c,#131826);box-shadow:0 10px 26px rgba(0,0,0,.3)">
+    <div class="abs" style="left:18px;top:14px;width:38px;height:38px;border-radius:10px;background:#14382a;display:flex;align-items:center;justify-content:center"><span class="sheetIcon"></span></div>
+    <div class="abs" style="left:70px;top:13px;font-size:16px;font-weight:650">Stream poll (Responses)</div>
+    <div class="abs muted" style="left:70px;top:37px;font-size:13px">Google Sheet · Live results</div>
+    <div class="abs" style="left:330px;top:20px"><span class="chip" style="background:#173a33;color:#8fe8c8">&#10003; Connected</span></div>
+    <div class="abs muted" style="right:20px;top:23px;font-size:14px">&#10005; Remove</div></div>
+  <div id="sheetPrev" class="abs" style="left:40px;top:1114px;width:1360px;height:232px;border-radius:14px;border:1px solid #2a3348;background:#0f1320;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)">
+    <div class="abs" style="left:18px;top:14px;font-size:14px;font-weight:650"><span class="sheetIcon"></span>&nbsp; Form Responses 1</div>
+    <div class="abs muted" style="left:230px;top:16px;font-size:13px">23 responses</div>
+    <div class="abs" style="right:18px;top:12px"><span class="chip" style="background:#173a33;color:#8fe8c8"><span id="liveDot">&#9679;</span> Reading live from Google Sheets</span></div>
+    <div class="abs" style="left:0;top:48px;width:100%;height:30px;background:#161b2a;border-top:1px solid #232a3c;border-bottom:1px solid #232a3c;font-size:12.5px;color:#9aa3ba;font-weight:600">
+      <span class="abs" style="left:14px;top:7px;width:30px;text-align:center">&nbsp;</span><span class="abs" style="left:64px;top:7px">A · Timestamp</span><span class="abs" style="left:330px;top:7px">B · Who's your favourite character?</span></div>
+    ${rows.map(([ts, k], i) => `<div class="abs sRow" style="left:0;top:${78 + i * 30}px;width:100%;height:30px;border-bottom:1px solid #1c2232;font-size:13.5px">
+      <span class="abs muted" style="left:14px;top:6px;width:30px;text-align:center">${i + 2}</span><span class="abs" style="left:64px;top:6px;color:#c3c9db">${ts}</span>
+      <span class="abs sPill" style="left:330px;top:4px;padding:2px 10px;border-radius:7px;border:1px solid ${CH[k].color}55;color:#eef1f8">${CH[k].name}</span></div>`).join('')}
+    <div id="scanBar" class="abs" style="left:0;width:100%;height:30px;background:linear-gradient(90deg,rgba(185,166,255,0),rgba(185,166,255,.16),rgba(185,166,255,0));border-top:1px solid rgba(185,166,255,.35);border-bottom:1px solid rgba(185,166,255,.35)"></div>
+  </div>`);
+  W.sRows = [...d.querySelectorAll('.sPill')].map((p, i) => ({ p, k: rows[i][1] }));
+}
+
+const CONT = ['#161a27', '#2b1d4a', '#10302c', '#3a1622', '#0d2238', '#2a2a30'];
+const FONT = ['#eef1f8', '#ffe7b3', '#c9b6ff', '#9fe7d4', '#ffd0da', '#cfd8e6'];
+function buildEditor() {
+  const e = W.edit;
+  e.innerHTML = `<div class="abs muted" style="left:40px;top:34px;font-size:22px">&#8962;</div>
+  <div class="abs eyebrow" style="left:84px;top:22px">EDIT OVERLAY</div>
+  <div class="abs" style="left:84px;top:42px;font-size:30px;font-weight:700">Character showdown</div>
+  <div id="saveState" class="abs" style="right:40px;top:44px;font-size:14px;color:#7fd6a6">All changes saved</div>
+  <div id="lp" class="panel" style="left:40px;top:100px;width:520px;height:720px">
+    <div class="abs" style="left:0;top:0;width:100%;height:56px;border-bottom:1px solid #232a3c;display:flex;font-size:15px">
+      <div id="tabC" style="flex:1;display:flex;align-items:center;justify-content:center">Content</div>
+      <div id="tabA" style="flex:1;display:flex;align-items:center;justify-content:center">Appearance</div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center" class="muted">Output &#8599;</div></div>
+    <div id="tabLine" class="abs" style="top:53px;height:3px;width:80px;border-radius:3px;background:#c9b6ff;box-shadow:0 0 10px rgba(201,182,255,.6)"></div>
+    <div id="paneC" class="abs" style="left:0;top:56px;width:520px;height:664px"></div>
+    <div id="paneA" class="abs" style="left:0;top:56px;width:520px;height:664px"></div>
+  </div>
+  <div id="rp" class="panel" style="left:600px;top:100px;width:800px;height:720px">
+    <div class="abs eyebrow" style="left:22px;top:20px">ON YOUR STREAM</div>
+    <div class="abs" style="left:22px;top:38px;font-size:18px;font-weight:650">Live preview</div>
+    <div class="abs" style="right:22px;top:24px"><span class="chip" style="background:#173a33;color:#8fe8c8">&#9679; Live · Google Sheets</span></div>
+    <div id="pv"><div id="ovAnchor" class="abs" style="left:20px;top:18px;width:720px;height:530px"></div></div>
+    <div class="abs muted" style="left:0;width:100%;top:626px;text-align:center;font-size:14px">&#10003;&nbsp; Edits appear here as you make them.</div>
+    <div class="abs" style="left:22px;top:664px;font-size:15px"><b id="statVotes">23</b> <span class="muted">votes cast</span> &nbsp;&nbsp;&nbsp;&nbsp; <b>4</b> <span class="muted">choices shown</span> &nbsp;&nbsp;&nbsp;&nbsp; <b>0</b> <span class="muted">new choices</span></div>
+  </div>`;
+  const pc = $('paneC');
+  pc.innerHTML = `<div class="abs muted" style="left:24px;top:20px;font-size:13px;font-weight:700">01</div>
+    <div class="abs" style="left:52px;top:16px;font-size:16px;font-weight:650">Data &amp; question</div>
+    <div class="abs muted" style="left:24px;top:50px;font-size:12.5px;font-weight:600">DATA SOURCE</div>
+    <div class="field" style="left:24px;top:70px;width:228px;font-size:14px"><span class="sheetIcon"></span>&nbsp; Stream poll (Responses)</div>
+    <div class="abs muted" style="left:268px;top:50px;font-size:12.5px;font-weight:600">QUESTION TO SHOW LIVE</div>
+    <div class="field" style="left:268px;top:70px;width:228px;font-size:14px">Who's your favourite…&nbsp;&#9662;</div>
+    <div class="abs" style="left:24px;top:128px;width:472px;height:1px;background:#232a3c"></div>
+    <div class="abs muted" style="left:24px;top:146px;font-size:13px;font-weight:700">02</div>
+    <div class="abs" style="left:52px;top:142px;font-size:16px;font-weight:650">Characters &amp; choices</div>
+    <div class="abs muted" style="left:52px;top:166px;font-size:13.5px">Portraits, names and matching answers</div>`;
+  W.rows = {};
+  ORDER.forEach((k, i) => {
+    const y = 200 + i * 104, c = CH[k];
+    const row = el(pc, 'abs', { left: '0', top: y + 'px', width: '520px', height: '96px' });
+    row.innerHTML = `<div class="slot abs" style="left:24px;top:6px;width:78px;height:78px;border-radius:12px;border:2px solid ${c.color};overflow:hidden;background:#0e121d;box-shadow:0 6px 14px rgba(0,0,0,.35)">
+        <div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800">${c.name[0]}</div>
+        <div class="im abs" style="inset:0;background-size:cover;background-position:center"></div></div>
+      <div class="field" style="left:120px;top:24px;width:196px">${c.name}</div>
+      <div class="abs" style="left:330px;top:34px;width:22px;height:22px;border-radius:50%;background:${c.color};border:2px solid rgba(255,255,255,.25)"></div>
+      <div class="btn up" style="left:366px;top:24px;width:130px">&#9636;&nbsp; Portrait</div>`;
+    W.rows[k] = { im: row.querySelector('.im'), up: row.querySelector('.up'), slot: row.querySelector('.slot') };
+    W.rows[k].im.style.backgroundImage = portrait(k);
+  });
+  const pa = $('paneA');
+  pa.innerHTML = `<div class="abs muted" style="left:24px;top:22px;font-size:13px;font-weight:700">03</div>
+    <div class="abs" style="left:52px;top:18px;font-size:16px;font-weight:650">Design</div>
+    <div class="abs muted" style="left:52px;top:42px;font-size:13.5px">Layout, colors and what shows on stream</div>
+    <div class="lbl" style="top:88px">Layout</div>
+    <div class="abs" style="left:24px;top:114px;width:472px;height:54px;border-radius:12px;background:#0e121d;border:1px solid #2f3649;box-shadow:0 1px 2px rgba(0,0,0,.4) inset"></div>
+    <div id="segPill" class="abs" style="top:119px;width:228px;height:44px;border-radius:9px;background:linear-gradient(180deg,#352c58,#2a2347);border:1px solid #6e5bb3;box-shadow:0 4px 12px rgba(0,0,0,.35)"></div>
+    <div id="segBars" class="abs" style="left:24px;top:114px;width:236px;height:54px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600">&#9636;&nbsp; Health bars</div>
+    <div id="segCards" class="abs" style="left:260px;top:114px;width:236px;height:54px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600">&#9638;&nbsp; Portrait cards</div>
+    <div class="lbl" style="top:200px">Container color</div>
+    <div class="lbl" style="top:306px">Font color</div>
+    <div class="lbl" style="top:412px">Background</div>
+    <div class="abs" style="left:24px;top:440px;width:472px;height:48px;border-radius:12px;background:#0e121d;border:1px solid #2f3649;display:flex;font-size:14.5px">
+      <div style="flex:1;margin:4px;border-radius:9px;background:#232a3c;display:flex;align-items:center;justify-content:center">Transparent</div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center" class="muted">Leader glow</div></div>
+    <div class="lbl" style="top:514px">Show on screen</div>
+    <div class="abs" style="left:24px;top:542px;display:flex;gap:8px;flex-wrap:wrap;width:480px;font-size:13.5px">
+      ${['Title', 'Question', 'Vote total', 'Rank numbers', 'Status'].map(n => `<span class="chip" style="background:#262338;color:#e4dcff;font-weight:500;padding:7px 12px">&#10003; ${n}</span>`).join('')}</div>`;
+  W.contSw = CONT.map((c, i) => el(pa, 'sw', { left: `${30 + i * 62}px`, top: '230px', background: c }));
+  W.fontSw = FONT.map((c, i) => el(pa, 'sw', { left: `${30 + i * 62}px`, top: '336px', background: c }));
+  W.contRing = el(pa, 'ring', { top: '224px' });
+  W.fontRing = el(pa, 'ring', { top: '330px' });
+}
+
+// ---------- overlay ----------
+const O = {};
+function buildOverlay() {
+  const ov = $('ov');
+  ov.innerHTML = `<div id="ovTitle" class="box" style="left:0;top:0;width:600px;height:86px"><div style="font-size:30px;font-weight:750;text-shadow:0 2px 6px rgba(0,0,0,.3)">Character showdown</div><div style="font-size:16.5px;margin-top:4px;opacity:.85">Who's your favourite character?</div></div>
+  <div id="ovTot" class="box" style="left:620px;top:0;width:140px;height:86px"><div id="ovN" style="font-size:34px;font-weight:800;line-height:1">23</div><div style="font-size:11.5px;letter-spacing:.12em;margin-top:6px;opacity:.85">VOTES CAST</div></div>
+  <div id="live"><span style="color:#7fe3b0">&#9679;</span>&nbsp; LIVE FROM GOOGLE SHEETS</div>`;
+  O.chars = {};
+  ORDER.forEach(k => {
+    const c = CH[k];
+    const w = el(ov, 'ch');
+    const halo = el(w, 'halo');
+    const bgc = el(w, 'bgc'), ac = el(w, '', { borderRadius: '4px', background: c.color, boxShadow: `0 0 10px ${c.color}88` });
+    const por = el(w, 'por', { borderColor: c.color });
+    const ph = el(por, 'ph', {}, c.name[0]), im = el(por, 'im', { backgroundImage: portrait(k) }), shade = el(por, 'shade');
+    const sheen = el(por, '', { position: 'absolute', top: '0', height: '100%', width: '60%', background: 'linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent)' });
+    const tr = el(w, 'tr'), fl = el(tr, 'fl', { background: `linear-gradient(90deg,${c.color},${mix(c.color, '#ffffff', .35)})`, boxShadow: `0 0 12px ${c.color}` });
+    const plate = el(w, 'plate'), rk = el(w, 'rk'), nm = el(w, 'nm', {}, c.name), pc = el(w, 'pc'), vt = el(w, 'vt');
+    const plus = el(w, 'plus', { background: c.color, color: '#16101f' }, '+1');
+    O.chars[k] = { w, halo, bgc, ac, por, ph, im, shade, sheen, tr, fl, plate, rk, nm, pc, vt, plus, nmW: 0 };
+  });
+  O.title = $('ovTitle'); O.tot = $('ovTot'); O.n = $('ovN'); O.live = $('live'); O.ov = ov;
+  for (const k of ORDER) { const o = O.chars[k]; o.nm.style.fontSize = '100px'; o.nmW = o.nm.offsetWidth / 100; }
+  const probe = el(ov, '', { position: 'absolute', fontSize: '100px', whiteSpace: 'nowrap', visibility: 'hidden' });
+  O.measure = (text, fs, weight) => { probe.style.fontWeight = weight; probe.textContent = text; return probe.offsetWidth / 100 * fs; };
+}
+
+// ---------- vote model ----------
+function counts(t) {
+  const c = {}; for (const k of ORDER) c[k] = CH[k].base;
+  for (const [te, k] of TL.votes) if (t >= te) c[k]++;
+  return c;
+}
+function smoothCounts(t) {
+  const c = {}; for (const k of ORDER) c[k] = CH[k].base;
+  for (const [te, k] of TL.votes) c[k] += seg(t, te, te + .7, easeOut5);
+  return c;
+}
+function slots(t) {
+  const s = seg(t, T.swap[0], T.swap[1], easeIO5);
+  return { K: s, A: 1 - s, M: 2, J: 3, swap: s };
+}
+
+// ---------- gameplay ----------
+const G = { stars: [], trees: [], embers: [], fg: [] };
+(function () {
+  const r = rnd(7);
+  for (let i = 0; i < 160; i++) G.stars.push([r() * 1920, r() * 520, r() * 1.6 + .4, r() * 6, r() * 2 + .6]);
+  for (let i = 0; i < 44; i++) G.trees.push([r() * 4000, r() * 50 + 70, r()]);
+  for (let i = 0; i < 50; i++) G.embers.push([r() * 1920, r() * 1080, r() * 2.4 + 1, r() * 40 + 20, r() * 6]);
+  for (let i = 0; i < 10; i++) G.fg.push([r() * 5000, 80 + r() * 140, r()]);
+})();
+function ridge(x, base, amp, seed) {
+  return base - amp * (.55 * Math.sin(x * .0021 + seed) + .3 * Math.sin(x * .0047 + seed * 2.1) + .15 * Math.sin(x * .011 + seed * 3.7));
+}
+function drawGame(ctx, t) {
+  const Wd = 1920, H = 1080, sc = t * 140;
+  ctx.filter = 'none';
+  let g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0b0a24'); g.addColorStop(.45, '#2f1d5c'); g.addColorStop(.7, '#8d3f78'); g.addColorStop(.86, '#e0727a'); g.addColorStop(1, '#f4a774');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, Wd, H);
+  for (const [x, y, r, ph, sp] of G.stars) { ctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t * sp + ph)); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  // moon, halo and soft light shafts
+  const mx = 470, my = 290;
+  let mg = ctx.createRadialGradient(mx, my, 40, mx, my, 520); mg.addColorStop(0, 'rgba(255,225,240,.42)'); mg.addColorStop(.35, 'rgba(255,190,230,.12)'); mg.addColorStop(1, 'rgba(255,190,230,0)');
+  ctx.fillStyle = mg; ctx.fillRect(0, 0, 1100, 900);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 6; i++) {
+    const a = .55 + i * .18 + Math.sin(t * .2 + i) * .03, w = .035 + (i % 3) * .015;
+    const rg = ctx.createRadialGradient(mx, my, 60, mx, my, 1100); rg.addColorStop(0, 'rgba(255,220,240,.07)'); rg.addColorStop(1, 'rgba(255,220,240,0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.moveTo(mx, my); ctx.arc(mx, my, 1100, a - w, a + w); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+  ctx.fillStyle = '#ffeef5'; ctx.beginPath(); ctx.arc(mx, my, 86, 0, 7); ctx.fill();
+  mg = ctx.createRadialGradient(mx - 30, my - 30, 10, mx, my, 90); mg.addColorStop(0, 'rgba(255,255,255,0)'); mg.addColorStop(1, 'rgba(200,150,190,.35)');
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 86, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(220,170,200,.3)'; ctx.beginPath(); ctx.arc(440, 270, 18, 0, 7); ctx.arc(500, 320, 12, 0, 7); ctx.fill();
+  const layer = (par, base, amp, seed, color, step = 8) => {
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= Wd + step; x += step) ctx.lineTo(x, ridge(x + sc * par, base, amp, seed));
+    ctx.lineTo(Wd, H); ctx.closePath(); ctx.fill();
+  };
+  const fog = (y, h, a) => { const f = ctx.createLinearGradient(0, y - h, 0, y + h); f.addColorStop(0, 'rgba(230,140,170,0)'); f.addColorStop(.5, `rgba(230,140,170,${a})`); f.addColorStop(1, 'rgba(230,140,170,0)'); ctx.fillStyle = f; ctx.fillRect(0, y - h, Wd, h * 2); };
+  layer(.12, 640, 150, 1.3, '#5b2f72');
+  const cx = ((1500 - sc * .12) % 3000 + 3000) % 3000 - 300, cy = ridge(cx + 60 + sc * .12, 640, 150, 1.3) + 10;
+  ctx.fillStyle = '#4a2563';
+  ctx.fillRect(cx, cy - 120, 130, 120); ctx.fillRect(cx - 20, cy - 170, 34, 170); ctx.fillRect(cx + 110, cy - 190, 38, 190); ctx.fillRect(cx + 50, cy - 150, 30, 150);
+  ctx.beginPath(); ctx.moveTo(cx - 26, cy - 170); ctx.lineTo(cx - 3, cy - 214); ctx.lineTo(cx + 20, cy - 170); ctx.moveTo(cx + 104, cy - 190); ctx.lineTo(cx + 129, cy - 240); ctx.lineTo(cx + 154, cy - 190); ctx.fill();
+  for (const [wx, wy] of [[cx - 8, cy - 140], [cx + 124, cy - 160], [cx + 60, cy - 110]]) {
+    const wgl = ctx.createRadialGradient(wx + 4, wy + 6, 1, wx + 4, wy + 6, 22); wgl.addColorStop(0, 'rgba(255,200,120,.45)'); wgl.addColorStop(1, 'rgba(255,200,120,0)');
+    ctx.fillStyle = wgl; ctx.fillRect(wx - 20, wy - 16, 48, 48); ctx.fillStyle = '#ffd690'; ctx.fillRect(wx, wy, 8, 12);
+  }
+  fog(690, 70, .16);
+  layer(.28, 760, 120, 4.1, '#3b1c55');
+  fog(800, 60, .12);
+  layer(.55, 860, 70, 2.2, '#26113c');
+  ctx.fillStyle = '#1b0c2e';
+  for (const [tx, th] of G.trees) {
+    const x = ((tx - sc * .55) % 4000 + 4000) % 4000 - 100; if (x > Wd + 60) continue;
+    const y = ridge(x + sc * .55, 860, 70, 2.2) + 6, h = th * 1.6, w = h * .42;
+    ctx.beginPath(); ctx.moveTo(x, y - h); ctx.lineTo(x - w, y); ctx.lineTo(x + w, y); ctx.fill();
+  }
+  fog(900, 40, .1);
+  g = ctx.createLinearGradient(0, 900, 0, H); g.addColorStop(0, '#22123a'); g.addColorStop(1, '#0d0618');
+  ctx.fillStyle = g; ctx.fillRect(0, 920, Wd, H - 920);
+  ctx.fillStyle = 'rgba(255,190,220,.18)'; ctx.fillRect(0, 918, Wd, 3);
+  ctx.fillStyle = '#3b2457';
+  for (let i = -1; i < 14; i++) { const x = i * 160 - (sc % 160); ctx.beginPath(); ctx.ellipse(x, 960, 46, 8, 0, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = '#3e2a5a'; ctx.lineWidth = 3;
+  for (let i = -1; i < 40; i++) { const x = i * 52 - (sc % 52); ctx.beginPath(); ctx.moveTo(x, 922); ctx.lineTo(x + 6, 906); ctx.moveTo(x + 8, 922); ctx.lineTo(x + 16, 910); ctx.stroke(); }
+  // hero (original design: caped knight), with a contact shadow and moon rim light
+  const ph = t * 10.5, bob = Math.abs(Math.sin(ph)) * 10, hx = 640, hy = 918 - bob;
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(hx, 922, 46 - bob, 7, 0, 0, 7); ctx.fill();
+  ctx.save(); ctx.translate(hx, hy);
+  ctx.fillStyle = '#c2384f'; ctx.beginPath(); ctx.moveTo(-8, -118);
+  for (let i = 0; i <= 6; i++) ctx.lineTo(-30 - i * 12, -112 + i * 14 + Math.sin(ph * .9 + i) * 6);
+  ctx.lineTo(-14, -50); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#2b3550'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+  const l1 = Math.sin(ph) * 30, l2 = -l1;
+  ctx.beginPath(); ctx.moveTo(-6, -58); ctx.lineTo(-6 + l1 * .6, -26); ctx.lineTo(-6 + l1, 0); ctx.stroke();
+  ctx.strokeStyle = '#38456a'; ctx.beginPath(); ctx.moveTo(6, -58); ctx.lineTo(6 + l2 * .6, -26); ctx.lineTo(6 + l2, 0); ctx.stroke();
+  let tg = ctx.createLinearGradient(-24, 0, 24, 0); tg.addColorStop(0, '#d6e2f8'); tg.addColorStop(.45, '#9fb3d6'); tg.addColorStop(1, '#6a7da8');
+  ctx.fillStyle = tg; ctx.beginPath(); ctx.roundRect(-24, -126, 48, 74, 14); ctx.fill();
+  ctx.fillStyle = '#7387b3'; ctx.fillRect(-24, -74, 48, 10);
+  ctx.save(); ctx.translate(18, -96); ctx.rotate(-.6 + Math.sin(ph) * .08);
+  const sg = ctx.createRadialGradient(0, -50, 4, 0, -50, 70); sg.addColorStop(0, 'rgba(127,243,255,.4)'); sg.addColorStop(1, 'rgba(127,243,255,0)');
+  ctx.fillStyle = sg; ctx.fillRect(-70, -120, 140, 140);
+  ctx.fillStyle = '#b8fbff'; ctx.fillRect(-4, -96, 8, 92);
+  ctx.fillStyle = '#e0b850'; ctx.fillRect(-14, -6, 28, 7); ctx.restore();
+  ctx.strokeStyle = '#9fb3d6'; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(-14, -112); ctx.lineTo(-14 - l1 * .5, -78); ctx.stroke();
+  tg = ctx.createRadialGradient(-10, -160, 4, 0, -150, 30); tg.addColorStop(0, '#eef4ff'); tg.addColorStop(1, '#9fb0d0');
+  ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(0, -150, 26, 0, 7); ctx.fill();
+  ctx.fillStyle = '#20263a'; ctx.fillRect(2, -156, 24, 8);
+  ctx.fillStyle = '#c2384f'; ctx.beginPath(); ctx.moveTo(-6, -176); ctx.quadraticCurveTo(-34, -190, -44, -160); ctx.quadraticCurveTo(-24, -172, -6, -168); ctx.fill();
+  ctx.restore();
+  // embers
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const [x, y, r, sp, ph2] of G.embers) {
+    const yy = ((y - t * sp) % 1080 + 1080) % 1080, xx = ((x - sc * .7 + Math.sin(t + ph2) * 30) % 1920 + 1920) % 1920;
+    const a = .25 + .25 * Math.sin(t * 2 + ph2);
+    const eg = ctx.createRadialGradient(xx, yy, 0, xx, yy, r * 4); eg.addColorStop(0, `rgba(255,210,150,${a + .3})`); eg.addColorStop(1, 'rgba(255,210,150,0)');
+    ctx.fillStyle = eg; ctx.fillRect(xx - r * 4, yy - r * 4, r * 8, r * 8);
+  }
+  ctx.restore();
+  // blurred foreground foliage for depth
+  ctx.save(); ctx.filter = 'blur(7px)'; ctx.fillStyle = '#0a0414';
+  for (const [fx, fh, v] of G.fg) {
+    const x = ((fx - sc * 1.7) % 5000 + 5000) % 5000 - 300; if (x > Wd + 200) continue;
+    ctx.beginPath(); ctx.moveTo(x - 140, H); ctx.quadraticCurveTo(x - 40, H - fh * 1.2, x + 10 + v * 30, H - fh * 1.6); ctx.quadraticCurveTo(x + 40, H - fh, x + 160, H); ctx.fill();
+  }
+  ctx.restore(); ctx.filter = 'none';
+  // color grade + vignette
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(120,80,200,.25)'; ctx.fillRect(0, 0, Wd, H); ctx.restore();
+  const v = ctx.createRadialGradient(960, 520, 420, 960, 540, 1150); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, Wd, H);
+  // HUD
+  ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = 'rgba(10,8,20,.55)'; ctx.beginPath(); ctx.roundRect(36, 34, 470, 112, 18); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = '#1b1530'; ctx.strokeStyle = '#e0b850'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(94, 90, 40, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#c9d6ee'; ctx.beginPath(); ctx.arc(94, 92, 20, 0, 7); ctx.fill(); ctx.fillStyle = '#20263a'; ctx.fillRect(94, 86, 18, 6);
+  ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.roundRect(150, 62, 330, 20, 10); ctx.fill(); ctx.beginPath(); ctx.roundRect(150, 94, 260, 12, 6); ctx.fill();
+  const hp = .74 + .04 * Math.sin(t * .7);
+  g = ctx.createLinearGradient(150, 0, 480, 0); g.addColorStop(0, '#ff5d73'); g.addColorStop(1, '#ff9a7a'); ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(150, 62, 330 * hp, 20, 10); ctx.fill();
+  g = ctx.createLinearGradient(150, 0, 410, 0); g.addColorStop(0, '#5aa0ff'); g.addColorStop(1, '#8be0ff'); ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(150, 94, 260 * .58, 12, 6); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '700 15px Segoe UI'; ctx.fillText('LV 27', 150, 52);
+  ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = '600 15px Segoe UI'; ctx.fillText('◆  Reach the Sunken Gate', 150, 134);
+  for (let i = 0; i < 5; i++) {
+    const x = 960 - 220 + i * 90, y = 970;
+    ctx.fillStyle = 'rgba(10,8,20,.6)'; ctx.strokeStyle = i === 2 ? '#e0b850' : 'rgba(255,255,255,.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(x, y, 74, 74, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = ['#7ff3ff', '#ff7a8a', '#ffd166', '#9d85ff', '#7fe3b0'][i];
+    ctx.beginPath(); ctx.arc(x + 37, y + 37, 15, 0, 7); ctx.fill();
+    if (i === 3) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.moveTo(x + 37, y + 37); ctx.arc(x + 37, y + 37, 34, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ((t * .25) % 1)); ctx.fill(); }
+  }
+  ctx.fillStyle = 'rgba(10,8,20,.6)'; ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(1790, 950, 92, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(180,160,255,.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(1720, 990); ctx.quadraticCurveTo(1790, 900, 1850, 930); ctx.stroke();
+  ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(1790, 950, 6, 0, 7); ctx.fill();
+}
+
+// ---------- floating dust motes (intro/outro) ----------
+const MOTES = (() => { const r = rnd(99), a = []; for (let i = 0; i < 70; i++) a.push([r() * 1920, r() * 1080, .6 + r() * 2.2, r() * 6, .3 + r()]); return a; })();
+function drawMotes(ctx, t, a) {
+  ctx.clearRect(0, 0, 1920, 1080); if (a <= 0) return;
+  for (const [x, y, r, ph, d] of MOTES) {
+    const xx = (x + Math.sin(t * .2 * d + ph) * 40 + t * 6 * d) % 1920, yy = (y - t * 9 * d + 1080 * 4) % 1080;
+    const al = a * (.2 + .25 * Math.sin(t * .8 + ph)) * d;
+    const g = ctx.createRadialGradient(xx, yy, 0, xx, yy, r * 3); g.addColorStop(0, `rgba(200,180,255,${clamp(al)})`); g.addColorStop(1, 'rgba(200,180,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(xx - r * 3, yy - r * 3, r * 6, r * 6);
+  }
+}
+
+// ---------- film grain ----------
+const GRAIN = [];
+function buildGrain() {
+  for (let k = 0; k < 4; k++) {
+    const c = document.createElement('canvas'); c.width = 960; c.height = 540;
+    const x = c.getContext('2d'), img = x.createImageData(960, 540), r = rnd(1234 + k);
+    for (let i = 0; i < img.data.length; i += 4) { const v = 128 + (r() - .5) * 190; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+    x.putImageData(img, 0, 0); GRAIN.push(c);
+  }
+}
+
+// ---------- camera ----------
+// [time, centerX, centerY, zoom]; eased with a quintic in/out, plus a subtle hand-held drift.
+const CAM = [
+  [0, 168, 148, 3.2], [T.pull[0], 168, 148, 3.2], [T.pull[1], 960, 540, 1], [6.9, 960, 540, 1],
+  [8.6, 1290, 700, 1.48], [10.95, 1300, 705, 1.5], [12.4, 1090, 790, 1.32], [13.85, 1080, 785, 1.3],
+  [15.4, 960, 540, 1.0], [17.45, 800, 560, 1.12], [18.3, 800, 560, 1.12],
+  [19.9, 1060, 600, 1.15], [21.9, 1050, 600, 1.16], [23.7, 1040, 600, 1.18], [25.7, 1250, 600, 1.3],
+  [26.3, 1250, 600, 1.3], [27.6, 1100, 600, 1.2], [28.0, 1100, 600, 1.2], [30.2, 1330, 600, 1.38],
+  [32.45, 1345, 600, 1.42], [34.3, 1370, 600, 2.3], [60, 1370, 600, 2.3]
+];
+function camera(t) {
+  let c = null;
+  for (let i = 0; i < CAM.length - 1; i++) {
+    const a = CAM[i], b = CAM[i + 1];
+    if (t <= b[0]) { const k = easeIO5(clamp((t - a[0]) / (b[0] - a[0]))); c = { cx: lerp(a[1], b[1], k), cy: lerp(a[2], b[2], k), z: Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), k)) }; break; }
+  }
+  if (!c) { const l = CAM[CAM.length - 1]; c = { cx: l[1], cy: l[2], z: l[3] }; }
+  c.cx += 6 * Math.sin(t * .37) + 3 * Math.sin(t * .91 + 1); c.cy += 4 * Math.sin(t * .29 + 2) + 2 * Math.sin(t * .77); c.z *= 1 + .005 * Math.sin(t * .23);
+  return c;
+}
+
+// ---------- cursor ----------
+function rectOf(node) { const r = node.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+let CUR = [];
+function setupCursor() {
+  const at = (node, fx = .5, fy = .5) => () => { const r = rectOf(node); return [r.x + r.w * fx, r.y + r.h * fy]; };
+  const fixed = (x, y) => () => [x, y];
+  CUR = [
+    [8.2, fixed(1500, 1010)], [8.6, fixed(1460, 960)], [9.55, at($('urlField'), .34, .55)], [10.35, at($('urlField'), .34, .55)],
+    [10.8, at($('connectBtn'), .5, .55)], [11.25, at($('connectBtn'), .5, .55)], [12.2, at($('srcCard'), .62, .7)], [13.7, at($('srcCard'), .66, .7)],
+    [17.45, at($('dots1'), .45, .55)], [17.75, at($('dots1'), .45, .55)], [18.15, at($('menuEdit'), .35, .5)], [18.5, at($('menuEdit'), .35, .5)],
+    [20.2, at(W.rows.K.up)], [20.4, at(W.rows.K.up)], [20.7, at(W.rows.A.up)], [20.88, at(W.rows.A.up)],
+    [21.18, at(W.rows.M.up)], [21.36, at(W.rows.M.up)], [21.66, at(W.rows.J.up)], [21.82, at(W.rows.J.up)],
+    [22.0, at($('tabA'), .5, .55)], [22.2, at($('tabA'), .5, .55)], [22.6, at(W.contSw[1])], [22.85, at(W.contSw[1])],
+    [23.3, at(W.fontSw[1])], [23.55, at(W.fontSw[1])], [24.8, at($('pv'), .62, .8)], [26.6, at($('pv'), .64, .8)],
+    [27.75, at($('segCards'), .55, .5)], [28.3, at($('segCards'), .55, .5)], [29.8, at($('pv'), .93, .96)], [60, at($('pv'), .93, .96)]
+  ];
+}
+function cursorPos(t) {
+  for (let i = 0; i < CUR.length - 1; i++) {
+    const a = CUR[i], b = CUR[i + 1];
+    if (t <= b[0]) {
+      const k = minJerk(clamp((t - a[0]) / (b[0] - a[0]))), p = a[1](), q = b[1]();
+      // slight arc, like a wrist movement
+      const dx = q[0] - p[0], dy = q[1] - p[1], bend = .12 * (i % 2 ? 1 : -1) * Math.sin(Math.PI * k);
+      return [p[0] + dx * k - dy * bend, p[1] + dy * k + dx * bend];
+    }
+  }
+  return CUR[CUR.length - 1][1]();
+}
+
+// ---------- init ----------
+function init() {
+  TL = window.__TL;
+  buildWorld(); buildOverlay(); setupCursor(); buildGrain();
+  $('logo').innerHTML = logoMarkup('L');
+  $('crown').innerHTML = `<defs>${CROWN_DEFS}<filter id="cgl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <linearGradient id="csh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="ccl"><path d="M4 23 L2 7 L12 15 L20 3 L28 15 L38 7 L36 23 Z"/></clipPath></defs>
+    <g id="crownGlow" filter="url(#cgl)" opacity="0"><path d="M4 23 L2 7 L12 15 L20 3 L28 15 L38 7 L36 23 Z" fill="#ffd34d"/></g>${CROWN}
+    <g clip-path="url(#ccl)"><rect id="crownSheen" x="-20" y="-5" width="10" height="40" fill="url(#csh)" transform="rotate(18 20 14)"/></g>`;
+  return true;
+}
+
+function setLogo(rect, p) {
+  const lg = $('logo');
+  S(lg, { left: px(rect.x), top: px(rect.y), width: px(rect.s), height: px(rect.s), opacity: p.op ?? 1 });
+  lg.querySelectorAll('.ln1').forEach(n => { n.style.strokeDasharray = '100 100'; n.style.strokeDashoffset = String(100 - 100 * p.l1); });
+  lg.querySelectorAll('.ln2').forEach(n => { n.style.strokeDasharray = '100 100'; n.style.strokeDashoffset = String(100 - 100 * p.l2); });
+  lg.querySelector('.lineg').style.opacity = p.lineOp;
+  lg.querySelector('.lineglow').style.opacity = .45 * p.lineOp;
+  lg.querySelector('.fillg').style.opacity = p.fill;
+  lg.querySelector('.tileg').style.opacity = p.tile;
+  lg.querySelector('.sheen').setAttribute('x', String(lerp(-60, 130, p.sheen)));
+  const cg = lg.querySelector('.crowng');
+  cg.setAttribute('transform', `translate(${30} ${6 + p.crown.y}) rotate(${p.crown.rot} 20 14)`);
+  cg.style.opacity = p.crown.op;
+  const glow = p.glow ?? 0;
+  S($('logoGlow'), { left: px(rect.x - rect.s * .55), top: px(rect.y - rect.s * .55), width: px(rect.s * 2.1), height: px(rect.s * 2.1), opacity: glow * (p.op ?? 1) });
+  S($('logoFloor'), { left: px(rect.x - rect.s * .3), top: px(rect.y + rect.s * .98), width: px(rect.s * 1.6), height: px(rect.s * .26), opacity: glow * .9 * (p.op ?? 1) });
+}
+
+// ---------- main render ----------
+function render(t, n = 0) {
+  t = Math.max(0, t);
+  const mk = $('marker'); if (!mk.children.length) for (let i = 0; i < 16; i++) el(mk, '', { width: '8px', height: '1px' });
+  [...mk.children].forEach((d, i) => { d.style.background = (n >> i) & 1 ? '#fff' : '#000'; });
+
+  const cam = camera(t);
+  W.world.style.transform = `translate(960px,540px) scale(${cam.z}) translate(${-cam.cx}px,${-cam.cy}px)`;
+  // wallpaper bokeh drift
+  for (const [b, x, y, ph, sp] of W.bokeh) S(b, { left: px(x + Math.sin(t * .1 * sp + ph) * 60), top: px(y + Math.cos(t * .08 * sp + ph) * 40) });
+
+  // ----- layer visibility
+  const toGame = seg(t, T.toGame[0], T.toGame[1], easeIO5);
+  const appOp = seg(t, 4.7, 6.0) * (1 - seg(t, T.toGame[0] + .1, T.toGame[0] + 1.2));
+  W.world.style.opacity = appOp;
+  W.world.style.visibility = appOp > 0.001 ? 'visible' : 'hidden';
+  W.world.style.filter = toGame > .01 ? `blur(${(9 * toGame).toFixed(2)}px)` : 'none';
+  const gameOut = seg(t, T.outro, T.outro + 2.0, easeIO5);
+  const gameOp = seg(t, T.toGame[0] + .1, T.toGame[1] - .3) * (1 - gameOut);
+  const gc = $('game');
+  if (gameOp > 0.001) {
+    drawGame(gc.getContext('2d'), t);
+    S(gc, { opacity: gameOp, transform: `scale(${lerp(1.12, 1, seg(t, T.toGame[0], T.toGame[1] + .8, easeOut5)) * lerp(1, .84, gameOut)})`, filter: gameOut > .01 ? `blur(${(5 * gameOut).toFixed(2)}px)` : 'none', visibility: 'visible' });
+  } else gc.style.visibility = 'hidden';
+
+  // ----- dashboard scroll + connections & sources
+  const scroll = 330 * seg(t, T.scroll1[0], T.scroll1[1], easeIO5) + 150 * seg(t, T.scroll2[0], T.scroll2[1], easeIO5);
+  const sc3 = seg(t, T.scroll3[0], T.scroll3[1], easeIO5);
+  W.dashIn.style.transform = `translateY(${-(scroll * (1 - sc3))}px)`;
+  const focus = seg(t, T.urlClick - .05, T.urlClick + .25, easeOut5);
+  $('urlField').style.borderColor = mix('#2f3649', '#9d85ff', focus * (1 - seg(t, T.connect, T.connect + .4)));
+  $('urlField').style.boxShadow = `0 0 0 ${3 * focus * (1 - seg(t, T.connect, T.connect + .4))}px rgba(157,133,255,.25), 0 1px 2px rgba(0,0,0,.4) inset`;
+  const pasteK = seg(t, T.paste, T.paste + .32, easeOut5);
+  $('urlPh').style.opacity = 1 - seg(t, T.paste - .02, T.paste + .08);
+  const ut = $('urlText'); S(ut, { clipPath: `inset(0 ${100 - 100 * pasteK}% 0 0)`, opacity: t >= T.paste ? 1 : 0 });
+  const caretX = 14 + (t >= T.paste ? ut.offsetWidth * pasteK : 0);
+  S($('caret'), { left: px(Math.min(caretX + 2, 630)), opacity: (t > T.urlClick && t < T.connect + .1) ? (Math.sin((t - T.urlClick) * 9) > -.2 ? 1 : 0) : 0 });
+  const pressC = bump(t, T.connect + .03, .12);
+  $('connectBtn').style.transform = `scale(${1 - .05 * pressC})`;
+  const busy = t >= T.connect + .05 && t < T.connected, done = t >= T.connected;
+  $('cbIdle').style.opacity = busy || done ? 0 : 1;
+  $('cbBusy').style.opacity = busy ? 1 : 0;
+  [...$('cbBusy').children].forEach((d, i) => d.style.transform = `translateY(${-4 * Math.max(0, Math.sin((t - T.connect) * 12 - i * .9))}px)`);
+  $('cbDone').style.opacity = seg(t, T.connected, T.connected + .2);
+  $('connectBtn').style.background = done ? `linear-gradient(180deg,${mix('#d6c7ff', '#9ff0cf', seg(t, T.connected, T.connected + .3))},${mix('#bba5ff', '#6fdcb0', seg(t, T.connected, T.connected + .3))})` : 'linear-gradient(180deg,#d6c7ff,#bba5ff)';
+  $('srcCount').textContent = done ? '1' : '0';
+  const srcK = clamp((t - T.connected) / .6);
+  S($('srcCard'), { opacity: seg(t, T.connected, T.connected + .3), transform: `translateY(${(1 - spring(srcK)) * 18}px) scale(${lerp(.97, 1, spring(srcK))})` });
+  $('srcEmpty').style.opacity = 1 - seg(t, T.connected - .1, T.connected + .15);
+  const pk = seg(t, T.preview[0], T.preview[1], easeOut5);
+  S($('sheetPrev'), { opacity: pk, clipPath: `inset(0 0 ${100 - 100 * pk}% 0 round 14px)`, transform: `translateY(${(1 - pk) * -10}px)` });
+  const scan = (t - T.rowScan[0]) / (T.rowScan[1] - T.rowScan[0]);
+  const scanY = 78 + clamp(scan) * 4 * 30;
+  S($('scanBar'), { top: px(scanY), opacity: scan > 0 && scan < 1.05 ? 1 - seg(t, T.rowScan[1] - .1, T.rowScan[1] + .2) : 0 });
+  W.sRows.forEach(({ p, k }, i) => { const lit = clamp(scan * 4 - i + .3); p.style.background = mixA('#0f1320', CH[k].color, lit * .55, 1); p.style.color = lit > .5 ? '#14101f' : '#eef1f8'; p.style.boxShadow = lit > 0 ? `0 0 ${14 * lit}px ${CH[k].color}66` : 'none'; });
+  $('liveDot').style.opacity = .5 + .5 * Math.sin(t * 5);
+
+  // ----- dashboard → editor
+  const toEdit = seg(t, T.toEdit[0], T.toEdit[0] + .55, easeIO5);
+  W.sideLogo.style.opacity = seg(t, 6.15, 6.5);
+  S(W.dash, { opacity: 1 - toEdit, transform: `translateX(${-50 * toEdit}px) scale(${1 - .02 * toEdit})`, visibility: toEdit < 1 ? 'visible' : 'hidden' });
+  const ein = seg(t, T.toEdit[0] + .25, T.toEdit[1], easeOut5);
+  S(W.edit, { opacity: ein, transform: `translateX(${50 * (1 - ein)}px)`, visibility: t > T.toEdit[0] + .2 ? 'visible' : 'hidden' });
+  W.crumb2.textContent = t < T.toEdit[0] + .3 ? 'Overview' : 'Character showdown';
+  const navK = seg(t, T.toEdit[0], T.toEdit[0] + .6, easeIO5);
+  W.navHi.style.top = px(lerp(148, 250, navK));
+  const lift = seg(t, 16.9, 17.5) * (1 - toEdit);
+  S(W.card1, { transform: `translateY(${-5 * lift}px)`, borderColor: mix('#262c3d', '#5d4f95', lift), boxShadow: `0 1px 0 rgba(255,255,255,.05) inset, 0 ${10 + 16 * lift}px ${28 + 24 * lift}px rgba(0,0,0,${.32 + .2 * lift}), 0 0 ${30 * lift}px rgba(150,120,255,${.12 * lift})` });
+  const mOpen = clamp((t - T.menuClick - .02) / .35);
+  const mClose = seg(t, T.editClick + .05, T.editClick + .3);
+  const mo = spring(mOpen, 10, 7) * (1 - mClose);
+  S($('menu'), { opacity: clamp(mOpen * 3) * (1 - mClose), transform: `translateY(${(1 - mo) * -8}px) scale(${lerp(.94, 1, mo)})`, visibility: mOpen > 0 && mClose < 1 ? 'visible' : 'hidden' });
+  $('menuEdit').style.background = mixA('#1b2132', '#3a3260', seg(t, T.editClick - .25, T.editClick - .08), 1);
+  $('dots1').style.background = mix('#161b29', '#2c2547', seg(t, T.menuClick - .2, T.menuClick - .05));
+
+  // ----- editor details
+  const tabK = seg(t, T.tab + .02, T.tab + .4, easeIO5);
+  S($('paneC'), { opacity: 1 - seg(t, T.tab + .02, T.tab + .22), transform: `translateX(${-24 * tabK}px)` });
+  S($('paneA'), { opacity: seg(t, T.tab + .12, T.tab + .4), transform: `translateX(${24 * (1 - tabK)}px)` });
+  S($('tabLine'), { left: px(lerp(46, 219, tabK)) });
+  $('tabC').style.color = mix('#ffffff', '#8e97ad', tabK); $('tabA').style.color = mix('#8e97ad', '#ffffff', tabK);
+  const contK = seg(t, T.cont + .05, T.cont + .6, easeIO5), fontK = seg(t, T.font + .05, T.font + .6, easeIO5);
+  S(W.contRing, { left: px(24 + 62 * spring(clamp((t - T.cont) / .5), 9, 7)) });
+  S(W.fontRing, { left: px(24 + 62 * spring(clamp((t - T.font) / .5), 9, 7)) });
+  const segK = spring(clamp((t - T.seg) / .5), 9, 7);
+  S($('segPill'), { left: px(lerp(29, 263, segK)) });
+  $('segBars').style.color = mix('#ffffff', '#8e97ad', clamp(segK)); $('segCards').style.color = mix('#8e97ad', '#ffffff', clamp(segK));
+  const edits = [...Object.values(T.upClicks), T.cont, T.font, T.seg];
+  const saving = edits.some(e => t >= e && t < e + .5);
+  const ss = $('saveState'); ss.textContent = saving ? 'Saving…' : 'All changes saved'; ss.style.color = saving ? '#aab2c8' : '#7fd6a6';
+  for (const k of ORDER) {
+    const p = clamp((t - T.pop[k]) / .55);
+    S(W.rows[k].im, { opacity: clamp(p * 3), transform: `scale(${p <= 0 ? .5 : lerp(.5, 1, spring(p, 11, 6))})` });
+    const press = T.upClicks[k];
+    W.rows[k].up.style.transform = `scale(${1 - .05 * bump(t, press + .03, .12)})`;
+    W.rows[k].up.style.background = mix('#1d2333', '#2f2752', bump(t, press + .05, .4));
+    W.rows[k].slot.style.boxShadow = `0 6px 14px rgba(0,0,0,.35), 0 0 ${22 * bump(t, T.pop[k] + .2, .5)}px ${CH[k].color}`;
+  }
+
+  // ----- overlay placement
+  const anchor = rectOf($('ovAnchor'));
+  let ox = anchor.x, oy = anchor.y, os = anchor.w / 760;
+  ox = lerp(ox, 1046, toGame); oy = lerp(oy, 62, toGame); os = lerp(os, 1.1, toGame);
+  const ovOp = seg(t, T.toEdit[0] + .4, T.toEdit[1] + .2);
+  S(O.ov, { transform: `translate(${ox}px,${oy}px) scale(${os})`, opacity: ovOp, visibility: ovOp > 0 ? 'visible' : 'hidden' });
+
+  // ----- overlay content
+  const font = mix(FONT[0], FONT[1], fontK);
+  const boxAlpha = lerp(1, .84, toGame);
+  const outro = seg(t, T.outro, T.outro + .8);
+  const glass = toGame > .05 ? `blur(${(10 * toGame).toFixed(1)}px) saturate(1.2)` : 'none';
+  for (const b of [O.title, O.tot]) S(b, { background: `linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 60%), ${mixA(CONT[0], CONT[1], contK, boxAlpha)}`, backdropFilter: glass, color: font, opacity: 1 - outro, transform: `translateY(${-10 * outro}px)` });
+  const cnt = counts(t), sm = smoothCounts(t);
+  const total = ORDER.reduce((a, k) => a + cnt[k], 0), stotal = ORDER.reduce((a, k) => a + sm[k], 0);
+  O.n.textContent = total; $('statVotes').textContent = total;
+  const totPulse = Math.max(0, ...TL.votes.map(([te]) => bump(t, te + .08, .2)));
+  O.n.style.transform = `scale(${1 + .08 * totPulse})`;
+  const sl = slots(t);
+  const leadK = seg(t, T.lead[0], T.lead[1], easeIO5);
+  const lw = { K: 1 - leadK, A: leadK, M: 0, J: 0 };
+  const ranks = t >= T.lead[0] ? { A: 1, K: 2, M: 3, J: 4 } : { K: 1, A: 2, M: 3, J: 4 };
+  const sameChars = seg(t, T.sameChars[0], T.sameChars[1], k => k), sameVotes = bump(t, T.sameVotes, .35);
+  const morphAll = seg(t, T.morph, T.morph + 1.3);
+  S(O.live, { left: '0px', top: px(lerp(512, 452, morphAll)), opacity: 1 - outro });
+
+  const OUT = { 0: [355, 480, -9], 1: [610, 520, -4], 2: [1310, 520, 4], 3: [1565, 480, 9] };
+  const finalRank = { A: 0, K: 1, M: 2, J: 3 };
+  for (const k of ORDER) {
+    const o = O.chars[k], slot = sl[k], oi = ORDER.indexOf(k);
+    const mk2 = clamp((t - T.morph - oi * .12) / 1.15);
+    const m = easeIO5(mk2), dip = 1 - .55 * Math.sin(Math.PI * m);
+    const by = 104 + slot * 100, cx0 = slot * 194, cy0b = 120;
+    const arc = Math.sin(Math.PI * sl.swap) * (k === 'A' ? -30 : k === 'K' ? 20 : 0);
+    const ry = by + arc * (1 - m), cy0 = cy0b + arc * m;
+    const R = (bx, byy, bw, bh, cx, cy, cw, ch) => ({ x: lerp(bx, cx, m), y: lerp(byy, cy, m), w: lerp(bw, cw, m), h: lerp(bh, ch, m) });
+    const put = (node, r) => S(node, { left: px(r.x), top: px(r.y), width: px(r.w), height: px(r.h) });
+    const bg = R(96, ry, 664, 84, cx0, cy0, 176, 322); put(o.bgc, bg);
+    o.bgc.style.background = `linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%), ${mixA(CONT[0], CONT[1], contK, boxAlpha)}`;
+    o.bgc.style.backdropFilter = glass;
+    o.bgc.style.borderColor = lw[k] > 0 ? mixA('#3a4157', '#f3c34a', lw[k], 1) : 'rgba(255,255,255,.09)';
+    o.bgc.style.boxShadow = `0 1px 0 rgba(255,255,255,.08) inset, 0 ${lerp(10, 22, m)}px ${lerp(24, 44, m)}px rgba(0,0,0,${.38 + .12 * toGame}), 0 3px 8px rgba(0,0,0,.3), 0 0 ${28 * lw[k]}px rgba(243,195,74,${.4 * lw[k]})`;
+    put(o.halo, { x: bg.x - 40, y: bg.y - 50, w: bg.w + 80, h: bg.h + 100 }); o.halo.style.opacity = lw[k] * (.35 + .65 * m) * (.85 + .15 * Math.sin(t * 3));
+    put(o.ac, R(96, ry + 10, 4, 64, cx0 + 20, cy0 + 314, 136, 4)); o.ac.style.opacity = 1 - m;
+    const pr = R(0, ry, 84, 84, cx0, cy0, 176, 200); put(o.por, pr);
+    S(o.por, { borderWidth: px(lerp(3, 0, m)), borderRadius: `${lerp(12, 14, m)}px ${lerp(12, 14, m)}px ${lerp(12, 0, m)}px ${lerp(12, 0, m)}px`, boxShadow: `0 ${lerp(6, 0, m)}px ${lerp(14, 0, m)}px rgba(0,0,0,.35)` });
+    o.ph.style.fontSize = px(lerp(38, 70, m));
+    const pp = clamp((t - T.pop[k]) / .55);
+    S(o.im, { opacity: clamp(pp * 3), transform: `scale(${pp <= 0 ? 1.3 : lerp(1.3, 1, spring(pp, 9, 6))})` });
+    S(o.sheen, { left: px(lerp(-140, pr.w + 40, sameChars)), opacity: sameChars > 0 && sameChars < 1 ? .9 : 0 });
+    const tr = R(120, ry + 60, 620, 10, cx0 + 16, cy0 + 294, 144, 9); put(o.tr, tr);
+    o.fl.style.width = px(tr.w * (sm[k] / stotal));
+    const nfs = lerp(26, 22, m), nw = o.nmW * nfs;
+    S(o.nm, { fontSize: px(nfs), left: px(lerp(120, cx0 + 88 - nw / 2, m)), top: px(lerp(ry + 15, cy0 + 220, m)), color: font, opacity: dip });
+    const pct = Math.round(sm[k] / stotal * 100) + '%';
+    const pfs = lerp(26, 30, m), pw = O.measure(pct, pfs, 800);
+    o.pc.textContent = pct;
+    S(o.pc, { fontSize: px(pfs), left: px(lerp(664 - pw, cx0 + 22, m)), top: px(lerp(ry + 15, cy0 + 150, m)), color: mix(hex2(font), '#ffffff', m), opacity: dip, transform: `scale(${1 + .12 * sameVotes})`, transformOrigin: 'left center' });
+    put(o.plate, { x: cx0 + 12, y: cy0 + 140, w: pw + 22, h: 46 }); o.plate.style.opacity = m * dip;
+    const vtxt = `${cnt[k]} vote${cnt[k] === 1 ? '' : 's'}`, vfs = lerp(16, 15, m), vw = O.measure(vtxt, vfs, 500);
+    o.vt.textContent = vtxt;
+    S(o.vt, { fontSize: px(vfs), left: px(lerp(746 - vw, cx0 + 88 - vw / 2, m)), top: px(lerp(ry + 22, cy0 + 254, m)), color: font, opacity: .78 * dip });
+    o.rk.textContent = '#' + ranks[k];
+    S(o.rk, { left: px(lerp(4, cx0 + 10, m)), top: px(lerp(ry + 58, cy0 + 10, m)) });
+    let pop = -1; for (const [te, who] of TL.votes) if (who === k && t >= te && t < te + 1.0) pop = (t - te) / 1.0;
+    S(o.plus, { left: px(cx0 + 120), top: px(cy0 - 6 - 44 * easeOut5(Math.max(0, pop))), opacity: pop >= 0 ? Math.sin(Math.PI * pop) : 0, transform: `scale(${pop >= 0 ? lerp(.6, 1, spring(clamp(pop * 3))) : 1})` });
+    const sc = 1 + lw[k] * lerp(.02, .07, m);
+    const ccx = lerp(428, cx0 + 88, m), ccy = lerp(ry + 42, cy0 + 161, m);
+    let tx = 0, ty = 0, rot = 0, s2 = sc;
+    const ok = seg(t, T.outro + .15 + finalRank[k] * .1, T.outro + 2.35 + finalRank[k] * .1, easeIO5);
+    if (ok > 0) {
+      const [sx, sy, sr] = OUT[finalRank[k]];
+      const bobY = Math.sin((t - T.outro) * 1.3 + finalRank[k] * 1.7) * 6 * ok;
+      tx = ((sx - ox) / os - ccx) * ok; ty = ((sy - oy) / os - ccy) * ok + bobY; rot = sr * ok + Math.sin(t * .9 + oi) * 1.2 * ok; s2 = lerp(sc, .9 * (k === 'A' ? 1.06 : 1) / os, ok);
+    }
+    const dim = 1 - .4 * seg(t, T.finalCrown[1] + .2, T.finalCrown[1] + 1.3);
+    S(o.w, { transformOrigin: `${ccx}px ${ccy}px`, transform: `translate(${tx}px,${ty}px) rotate(${rot}deg) scale(${s2})`, zIndex: k === 'A' || k === 'K' ? 10 - oi : 5 - oi, opacity: dim });
+    o.screen = { ccx, ccy, tx, ty, rot, s2, cx0, ry, m, cy0 };
+  }
+
+  // ----- crown (screen space)
+  const crown = $('crown');
+  const spot = k => {
+    const s = O.chars[k].screen;
+    const lx = lerp(80, s.cx0 + 88, s.m), ly = lerp(s.ry - 2, s.cy0 - 10, s.m), cw = lerp(34, 48, s.m);
+    const dx = lx - s.ccx, dy = ly - s.ccy, a = s.rot * Math.PI / 180;
+    const rx = s.ccx + s.tx + (dx * Math.cos(a) - dy * Math.sin(a)) * s.s2, ryy = s.ccy + s.ty + (dx * Math.sin(a) + dy * Math.cos(a)) * s.s2;
+    return { x: ox + rx * os, y: oy + ryy * os, w: cw * s.s2 * os, rot: s.rot };
+  };
+  const fly = seg(t, T.crownFly[0], T.crownFly[1], easeIO5);
+  const a1 = spot('K'), a2 = spot('A');
+  let cr;
+  if (fly <= 0) cr = a1; else if (fly >= 1) cr = a2;
+  else cr = { x: lerp(a1.x, a2.x, fly), y: lerp(a1.y, a2.y, fly) - Math.sin(Math.PI * fly) * 95, w: lerp(a1.w, a2.w, fly) * (1 + .35 * Math.sin(Math.PI * fly)), rot: Math.sin(Math.PI * fly * 2) * 12 };
+  const LOGO_OUT = { x: 960 - 150, y: 250, s: 300 };
+  const logoCrown = { x: LOGO_OUT.x + .5 * LOGO_OUT.s, y: LOGO_OUT.y + .2 * LOGO_OUT.s, w: .4 * LOGO_OUT.s, rot: 0 };
+  const ff = seg(t, T.finalCrown[0], T.finalCrown[1], easeIO5);
+  if (ff > 0) cr = { x: lerp(cr.x, logoCrown.x, ff), y: lerp(cr.y, logoCrown.y, ff) - Math.sin(Math.PI * ff) * 120, w: lerp(cr.w, logoCrown.w, ff) * (1 + .15 * Math.sin(Math.PI * ff)), rot: lerp(cr.rot || 0, 0, ff) - Math.sin(Math.PI * ff) * 10 };
+  const land = (c) => t > c ? 1 + .06 * Math.sin((t - c) * 10) * Math.exp(-(t - c) * 3.5) : 1;
+  const settle = land(T.crownFly[1]) * land(T.finalCrown[1]);
+  const ch = cr.w * 28 / 40;
+  const crVis = t >= T.toEdit[0] + .4;
+  S(crown, { left: px(cr.x - cr.w * settle / 2), top: px(cr.y - ch * settle / 2), width: px(cr.w * settle), height: px(ch * settle), transform: `rotate(${cr.rot || 0}deg)`, opacity: ovOp, visibility: crVis ? 'visible' : 'hidden' });
+  const glow = Math.max(bump(t, T.crownFly[1], .7), seg(t, T.finalCrown[1] - .2, T.finalCrown[1] + .6) * (.75 + .25 * Math.sin((t - 46) * 2.4)));
+  $('crownGlow').style.opacity = glow;
+  const sh = Math.max(clamp((t - T.crownFly[1]) / .7), 0);
+  const sh2 = clamp((t - T.finalCrown[1] - .1) / .8);
+  $('crownSheen').setAttribute('x', String(t > T.finalCrown[1] ? lerp(-20, 50, sh2) : lerp(-20, 50, sh)));
+
+  // ----- intro / outro logo
+  const intro = $('intro'), wm = $('wordmark');
+  let motesA = 0;
+  if (t < 6.7) {
+    const pull = seg(t, T.pull[0], T.pull[1], easeIO5);
+    const sl0 = rectOf(W.sideLogo);
+    const big = { x: 960 - 170, y: 372 - 170, s: 340 };
+    const r = { x: lerp(big.x, sl0.x, pull), y: lerp(big.y, sl0.y, pull), s: lerp(big.s, sl0.w, pull) };
+    const drop = clamp((t - 1.75) / .8);
+    setLogo(r, {
+      l1: seg(t, .4, 1.6, easeIO5), l2: seg(t, .7, 1.9, easeIO5), lineOp: 1 - .6 * seg(t, 2.3, 3.0), fill: seg(t, 2.2, 3.0), tile: seg(t, 2.5, 3.2),
+      crown: { y: drop <= 0 ? -30 : lerp(-30, 0, spring(drop, 9, 6.5)), op: seg(t, 1.75, 2.15), rot: (1 - easeOut(drop)) * -12 },
+      sheen: seg(t, 3.1, 4.0, easeIO), glow: (.4 + .6 * seg(t, 2.2, 3.0)) * (1 - pull), op: 1 - seg(t, 6.2, 6.6)
+    });
+    S(wm, { left: px(960 - 400), top: px(r.y + r.s + 28 * (1 - pull)), opacity: seg(t, 2.8, 3.6) * (1 - seg(t, 4.6, 5.1)), transform: `translateY(${12 * (1 - seg(t, 2.8, 3.6, easeOut5))}px)` });
+    $('bg').style.opacity = 1 - seg(t, 5.0, 6.3);
+    motesA = 1 - seg(t, 4.8, 6.0);
+    intro.style.visibility = 'visible';
+  } else if (t > T.outro + .6) {
+    const r = LOGO_OUT, o0 = T.outro;
+    setLogo(r, {
+      l1: seg(t, o0 + 1.05, o0 + 2.2, easeIO5), l2: seg(t, o0 + 1.3, o0 + 2.45, easeIO5), lineOp: 1 - .55 * seg(t, o0 + 2.9, o0 + 3.6), fill: seg(t, o0 + 2.35, o0 + 3.2), tile: seg(t, o0 + 2.55, o0 + 3.3),
+      crown: { y: 0, op: 0, rot: 0 }, sheen: seg(t, T.finalCrown[1] + .2, T.finalCrown[1] + 1.2), glow: seg(t, o0 + 1.2, T.finalCrown[1] + .4), op: 1
+    });
+    S(wm, { left: px(960 - 400), top: px(r.y + r.s + 26), opacity: seg(t, T.finalCrown[1] - .4, T.finalCrown[1] + .5), transform: `translateY(${12 * (1 - seg(t, T.finalCrown[1] - .4, T.finalCrown[1] + .5, easeOut5))}px)` });
+    $('bg').style.opacity = seg(t, T.outro, T.outro + 1.6);
+    motesA = seg(t, T.outro + .5, T.outro + 2);
+    intro.style.visibility = 'visible';
+  } else { intro.style.visibility = 'hidden'; $('bg').style.opacity = 0; }
+  drawMotes($('motes').getContext('2d'), t, motesA);
+  $('motes').style.visibility = motesA > 0 ? 'visible' : 'hidden';
+
+  // ----- cursor
+  const cOp = seg(t, 8.25, 8.7) * (1 - seg(t, 29.9, 30.6));
+  const cur = $('cursor'), rip = $('ripple');
+  if (cOp > 0) {
+    const [x, y] = cursorPos(t);
+    let press = 0, rp = -1;
+    for (const c of TL.clicks) { press = Math.max(press, bump(t, c, .1)); if (t >= c && t < c + .5) rp = (t - c) / .5; }
+    S(cur, { left: px(x - 3), top: px(y - 2), opacity: cOp, transform: `scale(${1 - .14 * press})`, transformOrigin: '3px 2px', visibility: 'visible' });
+    if (rp >= 0) S(rip, { left: px(x - 22), top: px(y - 22), opacity: (1 - easeOut(rp)) * cOp, transform: `scale(${.35 + easeOut5(rp) * .95})`, visibility: 'visible' });
+    else rip.style.visibility = 'hidden';
+  } else { cur.style.visibility = 'hidden'; rip.style.visibility = 'hidden'; }
+
+  // ----- grain, light, fades
+  const gctx = $('grain').getContext('2d'); gctx.drawImage(GRAIN[Math.abs(Math.floor(t * 24)) % GRAIN.length], 0, 0);
+  $('fade').style.opacity = Math.max(1 - seg(t, 0, .6), seg(t, T.end - 1.2, T.end - .05, sine));
+  return true;
+}
+function hex2(rgb) { const m = rgb.match(/\d+/g); return '#' + m.slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join(''); }
+window.init = init; window.render = render;
+</script>
+</body></html>

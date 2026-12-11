@@ -1,0 +1,60 @@
+== connect
+PASS - Connect rejects a Forms link with a message 
+PASS - Connect rejects an unknown Sheet with a message 
+PASS - Connect a 10,000-row Google Sheet (fake API) and show its source card 
+PASS - Import a CSV with quotes, commas, blanks, emoji and newlines 
+PASS - Sources listed 
+== create
+PASS - New overlay scans the Sheet, picks question 1 and seeds choices from answers 
+PASS - Seeding merges case and spacing variants (one Kael) 
+PASS - Preview iframe shows results after first save 
+PASS - Changing the response tab rescans and reseeds choices 
+PASS - Choosing another question column switches choices 
+PASS - Bulk paste adds one choice per line and skips duplicates 
+== edit
+PASS - Rapid title typing autosaves the final text 
+PASS - Aliases merge votes into the right choice, matching an independent count 
+PASS - Zero-vote choice stays visible in results 
+PASS - Choice color edits save 
+PASS - Upload square PNG portrait 
+PASS - Upload wide JPEG portrait 
+PASS - Upload tall PNG portrait 
+PASS - Upload WebP portrait (color picked from photo) 
+PASS - Upload 4 MB PNG portrait 
+PASS - Reject portrait over 5 MB with a message (old portrait kept) 
+PASS - Reject BMP with a message 
+PASS - Reject SVG with a message 
+PASS - Reject a text file named .png 
+NOT TESTED - Truncated PNG (valid header, broken data) {"notice":"Portrait added.","image":"/images/0257c449-c2c7-49cb-8387-4959009be93a.png"}
+PASS - Replace an existing portrait 
+FAIL - Remove a portrait without removing the choice "No control exists: the only way to drop a portrait is to remove the whole choice."
+== design
+PASS - Leader-colored background saves and previews 
+PASS - Leader enlargement off/on saves and applies in preview 
+PASS - Container and font colors save and reach the preview 
+PASS - Reset appearance restores default colors and keeps leader setting 
+PASS - Inspector section links scroll and set aria-current 
+PASS - Copy OBS URL shows confirmation 
+== dashboard
+PASS - CSV results: quoted comma, case/space-insensitive Aria, blanks excluded, HTML/formula text kept as plain answers 
+PASS - Enter on a focused tile opens its editor 
+PASS - Three-dot menu opens 
+PASS - Esc closes the menu and returns focus to its button 
+PASS - Clicking outside closes the menu 
+PASS - Menu → Edit overlay opens that overlay 
+PASS - Delete asks for confirmation in a modal dialog with Cancel focused first 
+PASS - Cancel keeps the overlay 
+PASS - Focus returns to the menu after Cancel 
+NOT TESTED - After Esc on the dialog, the three-dot menu is left open behind it true
+PASS - Escape closes the dialog without deleting 
+PASS - Confirm deletes the overlay from the dashboard and disk 
+PASS - Editor trash button: Cancel keeps overlay and returns focus to the trash button 
+PASS - Removing a source that overlays use is refused with a clear message 
+== switching
+PASS - Switching overlays during a pending save keeps the first overlay’s edit 
+PASS - …and does not copy it into the second overlay 
+PASS - Rapid edits then leaving the editor saves the final state 
+== themes
+FAIL - Dark, Ube and Café themes change Studio colors {"ube":{"studio":"rgba(0, 0, 0, 0)","overlay":null},"cafe":{"studio":"rgba(0, 0, 0, 0)","overlay":null},"dark":{"studio":"rgba(0, 0, 0, 0)","overlay":null}}
+FAIL - Broadcast overlay colors stay the same under every Studio theme {"ube":{"studio":"rgba(0, 0, 0, 0)","overlay":null},"cafe":{"studio":"rgba(0, 0, 0, 0)","overlay":null},"dark":{"studio":"rgba(0, 0, 0, 0)","overlay":null}}
+PASS - Theme choice persists in this profile 

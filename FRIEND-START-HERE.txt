@@ -1,0 +1,27 @@
+VOTE STREAM STUDIO - WINDOWS DESKTOP APP
+
+1. Extract the entire ZIP into a folder you want to keep.
+2. Open "Vote Stream Studio.exe". No Node.js installation is needed.
+3. The practice tutorial opens at each new launch. Click anywhere to move
+   through it, choose Skip tutorial, or select Don't show today.
+   Practice mode uses simulated data and leaves your real workspace safe.
+4. Pick Dark, Ube, or Cafe from Theme. The app remembers your choice.
+5. Sign in to Google using the system browser, then return to the app.
+6. Connect your Form response Sheet, choose New overlay, and select its
+   question. Paste all answer options so they show before anyone votes.
+7. Upload portraits and choose your display. Edits save automatically.
+8. Open overlay displays a transparent floating window. Drag it to move.
+   Hover near its top for controls, or use Overlay windows in Studio.
+   Always on top starts off, so your game can cover it while votes update.
+   You can change its size, turn Always on top on, or enable click-through.
+   Ctrl + Alt + O recovers the control window and unlocks overlays.
+9. For OBS, use Copy OBS URL and add it as a Browser Source ABOVE your game
+   capture. The overlay stays visible on stream when its window is covered.
+   A Display Capture only shows what is visible on your monitor.
+
+Closing the main Studio window quits the app and all floating overlays.
+Settings, portraits, and the encrypted Google login are saved in your
+Windows account's app data folder. The shared ZIP has no saved login.
+
+Google's current Testing status requires another sign-in after seven days.
+Your Google email must be on the app's test-user list while it is Testing.

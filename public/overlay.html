@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vote Stream Overlay</title>
+  <link rel="icon" type="image/png" sizes="256x256" href="/assets/icon.png">
+  <script src="/assets/preferences.js"></script>
+  <script src="/assets/appearance.js"></script>
+  <link rel="stylesheet" href="/assets/themes.css">
+  <link rel="stylesheet" href="/assets/overlay.css">
+  <link rel="stylesheet" href="/assets/desktop-overlay.css">
+  <script src="/assets/icons.js" defer></script>
+  <script src="/assets/broadcast-ui.js" defer></script>
+  <script src="/assets/overlay.js" defer></script>
+  <script src="/assets/desktop-overlay.js" defer></script>
+</head>
+<body>
+  <main id="stage" class="stage" data-style="bars" data-background="transparent">
+    <div class="ambient"></div>
+    <header class="overlay-header"><div class="title-lockup"><h1 id="title">Loading votes…</h1><p id="question"></p></div><div id="totalBox" class="total-box"><strong id="total">0</strong><span>VOTES CAST</span></div></header>
+    <div id="list" class="vote-list" aria-label="Vote rankings"><div class="broadcast-empty" role="status"><span class="broadcast-spinner" aria-hidden="true"></span><strong>Reading the room…</strong><span>Waiting for the latest results.</span></div></div>
+    <footer><span id="connection">Connecting to results…</span><span id="updated"></span></footer>
+  </main>
+</body>
+</html>

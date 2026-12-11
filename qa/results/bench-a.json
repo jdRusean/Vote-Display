@@ -1,0 +1,334 @@
+{
+ "state": {
+  "configured": true,
+  "signedIn": true
+ },
+ "sizes": [
+  {
+   "rows": 0,
+   "connectMs": 288.3,
+   "scanMs": 5.1,
+   "scanBytes": 330,
+   "responseCount": 0,
+   "answersListed": 0,
+   "resultsWarmMs": 2,
+   "resultsColdMs": 5.3,
+   "resultsBytes": 1139,
+   "total": 0,
+   "shown": 5,
+   "unmatched": 0,
+   "googleCalls": {
+    "token": 1,
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 146
+  },
+  {
+   "rows": 1,
+   "connectMs": 5.1,
+   "scanMs": 3.7,
+   "scanBytes": 488,
+   "responseCount": 1,
+   "answersListed": 1,
+   "resultsWarmMs": 0.8,
+   "resultsColdMs": 7,
+   "resultsBytes": 1141,
+   "total": 1,
+   "shown": 5,
+   "unmatched": 0,
+   "googleCalls": {
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 216
+  },
+  {
+   "rows": 100,
+   "connectMs": 3.9,
+   "scanMs": 7.7,
+   "scanBytes": 7655,
+   "responseCount": 100,
+   "answersListed": 17,
+   "resultsWarmMs": 11.2,
+   "resultsColdMs": 4.9,
+   "resultsBytes": 1938,
+   "total": 98,
+   "shown": 9,
+   "unmatched": 4,
+   "googleCalls": {
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 6639
+  },
+  {
+   "rows": 1000,
+   "connectMs": 4.3,
+   "scanMs": 14.6,
+   "scanBytes": 8141,
+   "responseCount": 1000,
+   "answersListed": 25,
+   "resultsWarmMs": 2.2,
+   "resultsColdMs": 4.9,
+   "resultsBytes": 3841,
+   "total": 982,
+   "shown": 17,
+   "unmatched": 12,
+   "googleCalls": {
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 66358
+  },
+  {
+   "rows": 10000,
+   "connectMs": 4,
+   "scanMs": 23.2,
+   "scanBytes": 8263,
+   "responseCount": 10000,
+   "answersListed": 26,
+   "resultsWarmMs": 6.4,
+   "resultsColdMs": 16.7,
+   "resultsBytes": 4069,
+   "total": 9810,
+   "shown": 18,
+   "unmatched": 13,
+   "googleCalls": {
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 673557
+  },
+  {
+   "rows": 50000,
+   "connectMs": 5.6,
+   "scanMs": 96.2,
+   "scanBytes": 8288,
+   "responseCount": 50000,
+   "answersListed": 26,
+   "resultsWarmMs": 12.3,
+   "resultsColdMs": 71.2,
+   "resultsBytes": 4101,
+   "total": 49023,
+   "shown": 18,
+   "unmatched": 13,
+   "googleCalls": {
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 3409737
+  },
+  {
+   "rows": "10k-distinct",
+   "connectMs": 5.4,
+   "scanMs": 27,
+   "scanBytes": 11202,
+   "responseCount": 10000,
+   "answersListed": 100,
+   "resultsWarmMs": 27.6,
+   "resultsColdMs": 28.6,
+   "resultsBytes": 414308,
+   "total": 9803,
+   "shown": 200,
+   "unmatched": 9511,
+   "googleCalls": {
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 803021
+  },
+  {
+   "rows": "10k-600choices",
+   "connectMs": 3.4,
+   "scanMs": 22,
+   "scanBytes": 10860,
+   "responseCount": 10000,
+   "answersListed": 100,
+   "resultsWarmMs": 6.1,
+   "resultsColdMs": 23.8,
+   "resultsBytes": 55067,
+   "total": 9805,
+   "shown": 200,
+   "unmatched": 612,
+   "googleCalls": {
+    "describe": 2,
+    "values": 2
+   },
+   "sheetDownloadBytes": 738527
+  }
+ ],
+ "errors": {
+  "403": {
+   "status": 400,
+   "message": "The caller does not have permission",
+   "ms": 42.9
+  },
+  "404": {
+   "status": 400,
+   "message": "Requested entity was not found.",
+   "ms": 4.3
+  },
+  "429": {
+   "status": 400,
+   "message": "Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user'",
+   "ms": 3
+  },
+  "500": {
+   "status": 400,
+   "message": "Internal error encountered.",
+   "ms": 4.2
+  },
+  "reset": {
+   "status": 400,
+   "message": "fetch failed",
+   "ms": 42.7
+  },
+  "recoveredAfter": {
+   "status": 200,
+   "total": 50
+  },
+  "hang": {
+   "clientResult": "client gave up after 20000 ms",
+   "googleInFlight": 1
+  },
+  "revoked": {
+   "status": 200,
+   "stillShownSignedIn": true
+  },
+  "tabRenamed": {
+   "status": 400,
+   "message": "Unable to parse range: 'Form Responses 1'!A:ZZ"
+  },
+  "columnMoved": {
+   "status": 200,
+   "total": 50,
+   "note": "overlay keeps column index 1 regardless of header text"
+  },
+  "badUrls": {
+   "not a url": {
+    "status": 400,
+    "message": "Invalid URL"
+   },
+   "https://example.com/spreadsheets/d/abc": {
+    "status": 400,
+    "message": "Paste a Google Sheets URL"
+   },
+   "https://docs.google.com/forms/d/abc/edit": {
+    "status": 400,
+    "message": "Paste a Google Sheets URL"
+   },
+   "https://docs.google.com/spreadsheets/d/does-not-exist/edit": {
+    "status": 400,
+    "message": "Requested entity was not found."
+   }
+  }
+ },
+ "race": {
+  "putStatus": [
+   200,
+   200
+  ],
+  "aTitle": "Race A edited",
+  "bTitle": "Race B",
+  "rapidLast": "Rapid 29"
+ },
+ "csv": [
+  {
+   "rows": 10000,
+   "chars": 441255,
+   "status": 201,
+   "ms": 31.5,
+   "scanMs": 16.2,
+   "resultsMs": 9.7,
+   "total": 8000,
+   "votes": [
+    [
+     "Kael",
+     2000
+    ],
+    [
+     "Aria, the Bright",
+     2000
+    ],
+    [
+     "Mira",
+     2000
+    ],
+    [
+     "Zoë 🐉",
+     2000
+    ]
+   ],
+   "stateMs": 6.8,
+   "projectsJsonKB": 1002
+  },
+  {
+   "rows": 20000,
+   "chars": 893585,
+   "status": 201,
+   "ms": 57.2,
+   "scanMs": 31.5,
+   "resultsMs": 21.6,
+   "total": 16000,
+   "votes": [
+    [
+     "Kael",
+     4000
+    ],
+    [
+     "Aria, the Bright",
+     4000
+    ],
+    [
+     "Mira",
+     4000
+    ],
+    [
+     "Zoë 🐉",
+     4000
+    ]
+   ],
+   "stateMs": 13.6,
+   "projectsJsonKB": 2974
+  },
+  {
+   "rows": 50000,
+   "chars": 2250585,
+   "status": 400,
+   "ms": 49.8,
+   "message": "CSV is too large"
+  }
+ ],
+ "security": {
+  "foreignOriginPost": 400,
+  "badHost": 403,
+  "pathTraversal": 400,
+  "imageNotImage": "Use a PNG, JPEG, WebP, or GIF image"
+ },
+ "serverOverall": {
+  "samples": 111,
+  "cpuAvg": 1,
+  "cpuMax": 23.5,
+  "rssStart": 51.4,
+  "rssEnd": 75.6,
+  "rssMax": 126.3
+ },
+ "serverStderr": [
+  "Error: The caller does not have permission",
+  "Error: Requested entity was not found.",
+  "Error: Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user'",
+  "Error: Internal error encountered.",
+  "TypeError: fetch failed",
+  "Error: Unable to parse range: 'Form Responses 1'!A:ZZ",
+  "TypeError: Invalid URL",
+  "Error: Paste a Google Sheets URL",
+  "Error: Paste a Google Sheets URL",
+  "Error: Requested entity was not found.",
+  "Error: CSV is too large",
+  "Error: This request must come from the local app",
+  "Error: Use the local app address",
+  "Error: Invalid asset",
+  "Error: Use a PNG, JPEG, WebP, or GIF image"
+ ]
+}

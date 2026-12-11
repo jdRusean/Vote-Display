@@ -1,0 +1,23 @@
+/* The tour shares Studio tokens and keeps the existing practice sandbox. */
+.tour-layer { position: fixed; inset: 0; z-index: var(--z-tour); cursor: pointer; isolation: isolate; color: var(--color-text-primary); }
+.tour-spotlight { position: fixed; pointer-events: none; border: var(--focus-width) solid var(--color-focus); border-radius: var(--radius-medium); box-shadow: 0 0 0 9999px var(--color-scrim); transition: left var(--motion-normal) var(--ease-standard), top var(--motion-normal) var(--ease-standard), width var(--motion-normal) var(--ease-standard), height var(--motion-normal) var(--ease-standard); }
+.tour-card { position: fixed; z-index: 2; width: 340px; max-width: calc(100vw - var(--space-8)); max-height: calc(100dvh - 80px); overflow-y: auto; padding: var(--space-5); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface-floating); box-shadow: var(--shadow-high); cursor: pointer; }
+.tour-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.tour-emblem { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-control); background: var(--color-selected); color: var(--color-text-brand); }
+.tour-heading button { --button-height: var(--control-height-small); --button-padding-x: var(--space-2); --button-font-size: var(--font-size-caption); }
+.tour-label { font-size: var(--font-size-caption); letter-spacing: var(--letter-spacing-label); font-weight: var(--font-weight-semibold); color: var(--color-text-brand); }
+.tour-card h2 { margin: var(--space-2) 0 var(--space-3); font-size: var(--font-size-title); line-height: var(--line-height-tight); }
+.tour-card p { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-body); line-height: var(--line-height-body); }
+.tour-card .tour-hint { margin-top: var(--space-4); color: var(--color-text-muted); font-size: var(--font-size-caption); }
+.tour-progress { display: flex; gap: var(--space-1); margin: var(--space-5) 0; }
+.tour-progress i { height: 3px; flex: 1; background: var(--color-border); border-radius: var(--radius-pill); }
+.tour-progress i.done { background: var(--color-primary); }
+.tour-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.tour-actions button { --button-height: var(--control-height-small); --button-padding-y: var(--space-1); --button-padding-x: var(--space-4); --button-font-size: var(--font-size-small); }
+.tour-day { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--border-width) solid var(--color-separator); font-size: var(--font-size-caption); color: var(--color-text-muted); cursor: pointer; }
+.tour-day input { margin: 0; }
+.tour-chip { position: fixed; left: var(--space-4); top: var(--space-3); z-index: 3; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-selected-border); border-radius: var(--radius-pill); background: var(--color-surface-floating); font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); color: var(--color-text-brand); pointer-events: none; }
+.tour-chip .ui-icon { width: 12px; height: 12px; }
+.tour-layer.busy .tour-next, .tour-layer.busy .tour-back { pointer-events: none; opacity: .6; }
+.tour-layer.busy { cursor: wait; }
+@media (prefers-reduced-motion: reduce) { .tour-spotlight { transition: none; } }
