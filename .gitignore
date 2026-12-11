@@ -17,3 +17,4 @@ qa/harness/certs/*.key
 qa/profiles/
 qa/backup-original/
 qa/results/*.log
+github-upload/
